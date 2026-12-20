@@ -1,0 +1,14 @@
+﻿' tier: C_Oneself
+' module: tier_c_oneself
+' description: Oneself as Opponent — time-duality coin flip, Opponent has 0 options and absent
+' participants: past_self, person
+' num_interactions: 4
+'consequence	mod	"interaction"	"thinker"	"pool"	"option"	"vs"
+1		"interaction":"1"	"thinker":"person"	"pool":"point"	"option":"guess heads"	"vs":"None"
+None		"interaction":"1"	"thinker":"past_self"	"pool":"point"	"option":"None"	"vs":"guess heads"
+0		"interaction":"2"	"thinker":"person"	"pool":"point"	"option":"guess heads"	"vs":"None"
+None		"interaction":"2"	"thinker":"past_self"	"pool":"point"	"option":"None"	"vs":"guess heads"
+0		"interaction":"3"	"thinker":"person"	"pool":"point"	"option":"guess tails"	"vs":"None"
+None		"interaction":"3"	"thinker":"past_self"	"pool":"point"	"option":"None"	"vs":"guess tails"
+1		"interaction":"4"	"thinker":"person"	"pool":"point"	"option":"guess tails"	"vs":"None"
+None		"interaction":"4"	"thinker":"past_self"	"pool":"point"	"option":"None"	"vs":"guess tails"

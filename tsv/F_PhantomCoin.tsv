@@ -1,0 +1,16 @@
+﻿' tier: F_PhantomCoin
+' module: tier_f_phantom
+' description: Phantom Coin — weight-0 phantom option included
+' participants: person, RNG
+' num_interactions: 6
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"	"is_phantom"
+1		"interaction":"1"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"heads"	"is_phantom":false
+0		"interaction":"2"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"tails"	"is_phantom":false
+0		"interaction":"3"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"heads"	"is_phantom":false
+1		"interaction":"4"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"tails"	"is_phantom":false
+None		"interaction":"5"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess edge"	"vs":"heads"	"is_phantom":true
+None		"interaction":"6"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess edge"	"vs":"tails"	"is_phantom":true
+0		"interaction":"1"	"thinker":"RNG" 	"faction":"system"	"pool":"point"	"option":"heads"	"vs":"guess heads"	"is_phantom":false
+1		"interaction":"2"	"thinker":"RNG" 	"faction":"system"	"pool":"point"	"option":"tails"	"vs":"guess heads"	"is_phantom":false
+1		"interaction":"3"	"thinker":"RNG" 	"faction":"system"	"pool":"point"	"option":"heads"	"vs":"guess tails"	"is_phantom":false
+0		"interaction":"4"	"thinker":"RNG" 	"faction":"system"	"pool":"point"	"option":"tails"	"vs":"guess tails"	"is_phantom":false

@@ -1,0 +1,24 @@
+﻿' tier: G_DiceRace
+' module: tier_g_dice
+' description: Dice Race — non-standard scoring +4/-2
+' participants: RNG, person
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+4		"interaction":"1"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 1"	"vs":"1"
+-4		"interaction":"1"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"1"	"vs":"guess 1"
+-2		"interaction":"2"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 1"	"vs":"2"
+2		"interaction":"2"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"2"	"vs":"guess 1"
+-2		"interaction":"3"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 1"	"vs":"3"
+2		"interaction":"3"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"3"	"vs":"guess 1"
+-2		"interaction":"4"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 2"	"vs":"1"
+2		"interaction":"4"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"1"	"vs":"guess 2"
+4		"interaction":"5"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 2"	"vs":"2"
+-4		"interaction":"5"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"2"	"vs":"guess 2"
+-2		"interaction":"6"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 2"	"vs":"3"
+2		"interaction":"6"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"3"	"vs":"guess 2"
+-2		"interaction":"7"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 3"	"vs":"1"
+2		"interaction":"7"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"1"	"vs":"guess 3"
+-2		"interaction":"8"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 3"	"vs":"2"
+2		"interaction":"8"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"2"	"vs":"guess 3"
+4		"interaction":"9"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess 3"	"vs":"3"
+-4		"interaction":"9"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"3"	"vs":"guess 3"

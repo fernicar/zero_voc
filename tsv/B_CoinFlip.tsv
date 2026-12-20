@@ -1,0 +1,10 @@
+﻿' tier: B_CoinFlip
+' module: tier_b_coin_flip
+' description: Coin Flip — 2 options, 50/50 vs RNG
+' participants: person
+' num_interactions: 4
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+1		"interaction":"1"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"heads"
+0		"interaction":"2"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"tails"
+0		"interaction":"3"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"heads"
+1		"interaction":"4"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"tails"

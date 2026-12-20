@@ -1,0 +1,30 @@
+﻿' tier: KL_ThreeParties
+' module: tier_kl_three_parties
+' description: Three Parties — person, boss, RNG; 2 cosmetic pools
+' participants: RNG, person
+' num_interactions: 12
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"	"action"	"coin"	"party"
+-2		"interaction":"1"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"shoot"	"vs":"firebreath"	"action":"attack"	"coin":"heads"	"party":"archers"
+-1		"interaction":"1"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"firebreath"	"vs":"shoot"	"action":"attack"	"coin":"heads"	"party":"archers"
+-1		"interaction":"2"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"shoot"	"vs":"icestorm"	"action":"attack"	"coin":"tails"	"party":"archers"
+-2		"interaction":"2"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"icestorm"	"vs":"shoot"	"action":"attack"	"coin":"tails"	"party":"archers"
+0		"interaction":"3"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"shield"	"vs":"firebreath"	"action":"defend"	"coin":"heads"	"party":"archers"
+0		"interaction":"3"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"firebreath"	"vs":"shield"	"action":"defend"	"coin":"heads"	"party":"archers"
+0		"interaction":"4"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"shield"	"vs":"icestorm"	"action":"defend"	"coin":"tails"	"party":"archers"
+0		"interaction":"4"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"icestorm"	"vs":"shield"	"action":"defend"	"coin":"tails"	"party":"archers"
+2		"interaction":"5"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"heal"	"vs":"regen"	"action":"attack"	"coin":"heads"	"party":"healers"
+4		"interaction":"5"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"regen"	"vs":"heal"	"action":"attack"	"coin":"heads"	"party":"healers"
+4		"interaction":"6"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"heal"	"vs":"fear"	"action":"attack"	"coin":"tails"	"party":"healers"
+2		"interaction":"6"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"fear"	"vs":"heal"	"action":"attack"	"coin":"tails"	"party":"healers"
+0		"interaction":"7"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"protect"	"vs":"regen"	"action":"defend"	"coin":"heads"	"party":"healers"
+0		"interaction":"7"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"regen"	"vs":"protect"	"action":"defend"	"coin":"heads"	"party":"healers"
+0		"interaction":"8"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"protect"	"vs":"fear"	"action":"defend"	"coin":"tails"	"party":"healers"
+0		"interaction":"8"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"fear"	"vs":"protect"	"action":"defend"	"coin":"tails"	"party":"healers"
+-2		"interaction":"9"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"pierce"	"vs":"stomp"	"action":"attack"	"coin":"heads"	"party":"lancers"
+-1		"interaction":"9"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"stomp"	"vs":"pierce"	"action":"attack"	"coin":"heads"	"party":"lancers"
+-1		"interaction":"10"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"pierce"	"vs":"sweap"	"action":"attack"	"coin":"tails"	"party":"lancers"
+-2		"interaction":"10"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"sweap"	"vs":"pierce"	"action":"attack"	"coin":"tails"	"party":"lancers"
+0		"interaction":"11"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"horse"	"vs":"stomp"	"action":"defend"	"coin":"heads"	"party":"lancers"
+0		"interaction":"11"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"stomp"	"vs":"horse"	"action":"defend"	"coin":"heads"	"party":"lancers"
+0		"interaction":"12"	"thinker":"person"	"faction":"Army"	"pool":"HP"	"option":"horse"	"vs":"sweap"	"action":"defend"	"coin":"tails"	"party":"lancers"
+0		"interaction":"12"	"thinker":"RNG"	"faction":"Boss"	"pool":"boss_HP"	"option":"sweap"	"vs":"horse"	"action":"defend"	"coin":"tails"	"party":"lancers"

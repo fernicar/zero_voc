@@ -1,0 +1,24 @@
+﻿' tier: I_KungfuI
+' module: tier_i_kungfu_vs_taekwondo
+' description: Kung-fu vs Taekwondo I — asymmetric with K/T prefix
+' participants: RNG, person
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"	"participant"
+-1		"interaction":"1"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kpunch"	"vs":"Tpunch"	"participant":"Kung-fu"
+-1		"interaction":"1"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tpunch"	"vs":"Kpunch"	"participant":"Taekwondo"
+2		"interaction":"2"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kpunch"	"vs":"Tgrab"	"participant":"Kung-fu"
+1		"interaction":"2"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tgrab"	"vs":"Kpunch"	"participant":"Taekwondo"
+1		"interaction":"3"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kpunch"	"vs":"Tkick"	"participant":"Kung-fu"
+2		"interaction":"3"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tkick"	"vs":"Kpunch"	"participant":"Taekwondo"
+2		"interaction":"4"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kgrab"	"vs":"Tpunch"	"participant":"Kung-fu"
+3		"interaction":"4"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tpunch"	"vs":"Kgrab"	"participant":"Taekwondo"
+-2		"interaction":"5"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kgrab"	"vs":"Tgrab"	"participant":"Kung-fu"
+-2		"interaction":"5"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tgrab"	"vs":"Kgrab"	"participant":"Taekwondo"
+2		"interaction":"6"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kgrab"	"vs":"Tkick"	"participant":"Kung-fu"
+1		"interaction":"6"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tkick"	"vs":"Kgrab"	"participant":"Taekwondo"
+4		"interaction":"7"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kkick"	"vs":"Tpunch"	"participant":"Kung-fu"
+3		"interaction":"7"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tpunch"	"vs":"Kkick"	"participant":"Taekwondo"
+1		"interaction":"8"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kkick"	"vs":"Tgrab"	"participant":"Kung-fu"
+2		"interaction":"8"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tgrab"	"vs":"Kkick"	"participant":"Taekwondo"
+-3		"interaction":"9"	"thinker":"person"	"faction":"Kung-fu"	"pool":"HP"	"option":"Kkick"	"vs":"Tkick"	"participant":"Kung-fu"
+-3		"interaction":"9"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"HP"	"option":"Tkick"	"vs":"Kkick"	"participant":"Taekwondo"

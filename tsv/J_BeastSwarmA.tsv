@@ -1,0 +1,18 @@
+﻿' tier: J_BeastSwarmA
+' module: tier_j_beast_vs_swarm
+' description: Beast vs Swarm — A-perspective (2×3, ZE for A)
+' participants: RNG, person
+' num_interactions: 6
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+1		"interaction":"1"	"thinker":"person"	"faction":"Beast"	"pool":"point"	"option":"Strike"	"vs":"Scatter"
+0		"interaction":"1"	"thinker":"RNG"	"faction":"Swarm"	"pool":"point"	"option":"Scatter"	"vs":"Strike"
+1		"interaction":"2"	"thinker":"person"	"faction":"Beast"	"pool":"point"	"option":"Strike"	"vs":"Sting"
+0		"interaction":"2"	"thinker":"RNG"	"faction":"Swarm"	"pool":"point"	"option":"Sting"	"vs":"Strike"
+0		"interaction":"3"	"thinker":"person"	"faction":"Beast"	"pool":"point"	"option":"Strike"	"vs":"Envelop"
+2		"interaction":"3"	"thinker":"RNG"	"faction":"Swarm"	"pool":"point"	"option":"Envelop"	"vs":"Strike"
+0		"interaction":"4"	"thinker":"person"	"faction":"Beast"	"pool":"point"	"option":"Block"	"vs":"Scatter"
+1		"interaction":"4"	"thinker":"RNG"	"faction":"Swarm"	"pool":"point"	"option":"Scatter"	"vs":"Block"
+0		"interaction":"5"	"thinker":"person"	"faction":"Beast"	"pool":"point"	"option":"Block"	"vs":"Sting"
+1		"interaction":"5"	"thinker":"RNG"	"faction":"Swarm"	"pool":"point"	"option":"Sting"	"vs":"Block"
+2		"interaction":"6"	"thinker":"person"	"faction":"Beast"	"pool":"point"	"option":"Block"	"vs":"Envelop"
+0		"interaction":"6"	"thinker":"RNG"	"faction":"Swarm"	"pool":"point"	"option":"Envelop"	"vs":"Block"

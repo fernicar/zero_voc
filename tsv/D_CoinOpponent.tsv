@@ -1,0 +1,14 @@
+﻿' tier: D_CoinOpponent
+' module: tier_d_coin_opponent
+' description: Coin Flip with Opponent — zero-sum
+' participants: RNG, person
+' num_interactions: 4
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+1		"interaction":"1"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"heads"
+-1		"interaction":"1"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"heads"	"vs":"guess heads"
+-1		"interaction":"2"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"tails"
+1		"interaction":"2"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"tails"	"vs":"guess heads"
+-1		"interaction":"3"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"heads"
+1		"interaction":"3"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"heads"	"vs":"guess tails"
+1		"interaction":"4"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"tails"
+-1		"interaction":"4"	"thinker":"RNG"	"faction":"House"	"pool":"point"	"option":"tails"	"vs":"guess tails"

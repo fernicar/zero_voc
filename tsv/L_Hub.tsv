@@ -1,0 +1,22 @@
+﻿' tier: L_Hub
+' module: tier_l_hub
+' description: MechanicHub — player chooses sub-mechanic
+' participants: person, RNG
+' num_interactions: 8
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"	"rng_state"	"sub_mechanic"
+1		"interaction":"1"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"Coin Flip"	"vs":"heads"	"rng_state":"heads" 	"sub_mechanic":"Coin Flip"
+0		"interaction":"2"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"Coin Flip"	"vs":"tails"	"rng_state":"tails" 	"sub_mechanic":"Coin Flip"
+1		"interaction":"3"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"RPS"      	"vs":"win"  	"rng_state":"win"   	"sub_mechanic":"RPS"
+0		"interaction":"4"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"RPS"      	"vs":"lose" 	"rng_state":"lose"  	"sub_mechanic":"RPS"
+0		"interaction":"5"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"RPS"      	"vs":"tie"  	"rng_state":"tie"   	"sub_mechanic":"RPS"
+2		"interaction":"6"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"Dice Guess"	"vs":"correct"	"rng_state":"correct"	"sub_mechanic":"Dice Guess"
+0		"interaction":"7"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"Dice Guess"	"vs":"wrong_1"	"rng_state":"wrong_1"	"sub_mechanic":"Dice Guess"
+0		"interaction":"8"	"thinker":"person"	"faction":"player"	"pool":"points"	"option":"Dice Guess"	"vs":"wrong_2"	"rng_state":"wrong_2"	"sub_mechanic":"Dice Guess"
+0		"interaction":"1"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"heads"	"vs":"Coin Flip"	"rng_state":"heads" 	"sub_mechanic":"Coin Flip"
+1		"interaction":"2"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"tails"	"vs":"Coin Flip"	"rng_state":"tails" 	"sub_mechanic":"Coin Flip"
+0		"interaction":"3"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"win"  	"vs":"RPS"      	"rng_state":"win"   	"sub_mechanic":"RPS"
+1		"interaction":"4"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"lose" 	"vs":"RPS"      	"rng_state":"lose"  	"sub_mechanic":"RPS"
+0		"interaction":"5"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"tie"  	"vs":"RPS"      	"rng_state":"tie"   	"sub_mechanic":"RPS"
+0		"interaction":"6"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"correct"	"vs":"Dice Guess"	"rng_state":"correct"	"sub_mechanic":"Dice Guess"
+1		"interaction":"7"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"wrong_1"	"vs":"Dice Guess"	"rng_state":"wrong_1"	"sub_mechanic":"Dice Guess"
+1		"interaction":"8"	"thinker":"RNG" 	"faction":"system"	"pool":"points"	"option":"wrong_2"	"vs":"Dice Guess"	"rng_state":"wrong_2"	"sub_mechanic":"Dice Guess"

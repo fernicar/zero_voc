@@ -1,0 +1,10 @@
+﻿' tier: M_ImplicitCoin
+' module: tier_m_mods
+' description: ImplicitCoin — count-modifier (×1 implicit weight)
+' participants: person
+' num_interactions: 4
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+1	[count:1]	"interaction":"1"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"heads"
+0	[count:1]	"interaction":"2"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess heads"	"vs":"tails"
+0	[count:1]	"interaction":"3"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"heads"
+1	[count:1]	"interaction":"4"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess tails"	"vs":"tails"

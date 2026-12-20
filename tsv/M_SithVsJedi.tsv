@@ -1,0 +1,32 @@
+﻿' tier: M_SithVsJedi
+' module: tier_m_sith_vs_jedi
+' description: Sith vs Jedi — Force-amp to 3, 13 interactions
+' participants: Jedi, Sith
+' num_interactions: 13
+'consequence	mod	"interaction"	"thinker"	"pool"	"option"	"vs"	"clash"
+2		"interaction":"1"	"thinker":"Sith"	"pool":"HP"	"option":"swing"	"vs":"slash"	
+-2		"interaction":"1"	"thinker":"Jedi"	"pool":"HP"	"option":"slash"	"vs":"swing"	
+-3		"interaction":"2"	"thinker":"Sith"	"pool":"HP"	"option":"swing"	"vs":"force"	"clash":"force_hit"
+3		"interaction":"2"	"thinker":"Jedi"	"pool":"HP"	"option":"force"	"vs":"swing"	"clash":"force_hit"
+3		"interaction":"3"	"thinker":"Sith"	"pool":"HP"	"option":"swing"	"vs":"force"	"clash":"lightsaber_hit"
+-3		"interaction":"3"	"thinker":"Jedi"	"pool":"HP"	"option":"force"	"vs":"swing"	"clash":"lightsaber_hit"
+-2		"interaction":"4"	"thinker":"Sith"	"pool":"HP"	"option":"swing"	"vs":"spin"	
+2		"interaction":"4"	"thinker":"Jedi"	"pool":"HP"	"option":"spin"	"vs":"swing"	
+3		"interaction":"5"	"thinker":"Sith"	"pool":"HP"	"option":"force"	"vs":"slash"	"clash":"force_hit"
+-3		"interaction":"5"	"thinker":"Jedi"	"pool":"HP"	"option":"slash"	"vs":"force"	"clash":"force_hit"
+-3		"interaction":"6"	"thinker":"Sith"	"pool":"HP"	"option":"force"	"vs":"slash"	"clash":"lightsaber_hit"
+3		"interaction":"6"	"thinker":"Jedi"	"pool":"HP"	"option":"slash"	"vs":"force"	"clash":"lightsaber_hit"
+0		"interaction":"7"	"thinker":"Sith"	"pool":"HP"	"option":"force"	"vs":"force"	
+0		"interaction":"7"	"thinker":"Jedi"	"pool":"HP"	"option":"force"	"vs":"force"	
+3		"interaction":"8"	"thinker":"Sith"	"pool":"HP"	"option":"force"	"vs":"spin"	"clash":"force_hit"
+-3		"interaction":"8"	"thinker":"Jedi"	"pool":"HP"	"option":"spin"	"vs":"force"	"clash":"force_hit"
+-3		"interaction":"9"	"thinker":"Sith"	"pool":"HP"	"option":"force"	"vs":"spin"	"clash":"lightsaber_hit"
+3		"interaction":"9"	"thinker":"Jedi"	"pool":"HP"	"option":"spin"	"vs":"force"	"clash":"lightsaber_hit"
+-2		"interaction":"10"	"thinker":"Sith"	"pool":"HP"	"option":"slay"	"vs":"slash"	
+2		"interaction":"10"	"thinker":"Jedi"	"pool":"HP"	"option":"slash"	"vs":"slay"	
+-3		"interaction":"11"	"thinker":"Sith"	"pool":"HP"	"option":"slay"	"vs":"force"	"clash":"force_hit"
+3		"interaction":"11"	"thinker":"Jedi"	"pool":"HP"	"option":"force"	"vs":"slay"	"clash":"force_hit"
+3		"interaction":"12"	"thinker":"Sith"	"pool":"HP"	"option":"slay"	"vs":"force"	"clash":"lightsaber_hit"
+-3		"interaction":"12"	"thinker":"Jedi"	"pool":"HP"	"option":"force"	"vs":"slay"	"clash":"lightsaber_hit"
+2		"interaction":"13"	"thinker":"Sith"	"pool":"HP"	"option":"slay"	"vs":"spin"	
+-2		"interaction":"13"	"thinker":"Jedi"	"pool":"HP"	"option":"spin"	"vs":"slay"	

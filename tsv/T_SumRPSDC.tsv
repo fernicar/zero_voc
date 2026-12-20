@@ -1,0 +1,24 @@
+﻿' tier: T_X
+' module: tier_t_morph
+' description: S = RPS + DemonCrusade (net diff) — provisional
+' participants: person, RNG
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+-1		"interaction":"1"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Rock"	"vs":"Rock"
+1		"interaction":"1"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Rock"	"vs":"Rock"
+2		"interaction":"2"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Rock"	"vs":"Paper"
+-2		"interaction":"2"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Paper"	"vs":"Rock"
+-1		"interaction":"3"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Rock"	"vs":"Scissors"
+1		"interaction":"3"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Scissors"	"vs":"Rock"
+5		"interaction":"4"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Paper"	"vs":"Rock"
+-5		"interaction":"4"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Rock"	"vs":"Paper"
+-2		"interaction":"5"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Paper"	"vs":"Paper"
+2		"interaction":"5"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Paper"	"vs":"Paper"
+-3		"interaction":"6"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Paper"	"vs":"Scissors"
+3		"interaction":"6"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Scissors"	"vs":"Paper"
+-4		"interaction":"7"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Scissors"	"vs":"Rock"
+4		"interaction":"7"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Rock"	"vs":"Scissors"
+0		"interaction":"8"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Scissors"	"vs":"Paper"
+0		"interaction":"8"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Paper"	"vs":"Scissors"
+4		"interaction":"9"	"thinker":"person"	"faction":"Morph"	"pool":"point"	"option":"Scissors"	"vs":"Scissors"
+-4		"interaction":"9"	"thinker":"RNG"	"faction":"Morph"	"pool":"point"	"option":"Scissors"	"vs":"Scissors"

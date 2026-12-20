@@ -1,0 +1,24 @@
+﻿' tier: I_DemonCrusade
+' module: tier_i_demon_crusade
+' description: Demon Crusade — 0 diagonal, common affine offset, 2 pools
+' participants: RNG, person
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"	"participant"
+-2		"interaction":"1"	"thinker":"person"	"faction":"Demon"	"pool":"Blood"	"option":"Dvampire"	"vs":"Cknight"	"participant":"Demon"
+-1		"interaction":"1"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Steel"	"option":"Cknight"	"vs":"Dvampire"	"participant":"Crusade"
+2		"interaction":"2"	"thinker":"person"	"faction":"Demon"	"pool":"Blood"	"option":"Dvampire"	"vs":"Cshield"	"participant":"Demon"
+-2		"interaction":"2"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Steel"	"option":"Cshield"	"vs":"Dvampire"	"participant":"Crusade"
+4		"interaction":"3"	"thinker":"person"	"faction":"Demon"	"pool":"Blood"	"option":"Dvampire"	"vs":"Cpriest"	"participant":"Demon"
+7		"interaction":"3"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Faith"	"option":"Cpriest"	"vs":"Dvampire"	"participant":"Crusade"
+-1		"interaction":"4"	"thinker":"person"	"faction":"Demon"	"pool":"Blood"	"option":"Dghoul"	"vs":"Cknight"	"participant":"Demon"
+-4		"interaction":"4"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Steel"	"option":"Cknight"	"vs":"Dghoul"	"participant":"Crusade"
+-2		"interaction":"5"	"thinker":"person"	"faction":"Demon"	"pool":"Flesh"	"option":"Dghoul"	"vs":"Cshield"	"participant":"Demon"
+0		"interaction":"5"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Steel"	"option":"Cshield"	"vs":"Dghoul"	"participant":"Crusade"
+-2		"interaction":"6"	"thinker":"person"	"faction":"Demon"	"pool":"Flesh"	"option":"Dghoul"	"vs":"Cpriest"	"participant":"Demon"
+-1		"interaction":"6"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Faith"	"option":"Cpriest"	"vs":"Dghoul"	"participant":"Crusade"
+-2		"interaction":"7"	"thinker":"person"	"faction":"Demon"	"pool":"Flesh"	"option":"Dzombie"	"vs":"Cknight"	"participant":"Demon"
+0		"interaction":"7"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Steel"	"option":"Cknight"	"vs":"Dzombie"	"participant":"Crusade"
+-1		"interaction":"8"	"thinker":"person"	"faction":"Demon"	"pool":"Flesh"	"option":"Dzombie"	"vs":"Cshield"	"participant":"Demon"
+1		"interaction":"8"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Faith"	"option":"Cshield"	"vs":"Dzombie"	"participant":"Crusade"
+-1		"interaction":"9"	"thinker":"person"	"faction":"Demon"	"pool":"Flesh"	"option":"Dzombie"	"vs":"Cpriest"	"participant":"Demon"
+-5		"interaction":"9"	"thinker":"RNG"	"faction":"Crusade"	"pool":"Faith"	"option":"Cpriest"	"vs":"Dzombie"	"participant":"Crusade"

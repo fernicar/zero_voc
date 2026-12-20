@@ -1,0 +1,24 @@
+﻿' tier: T_RepairM
+' module: tier_t_shared
+' description: M as repair content: B broken (-3->-30), M=0.1 repairs; B*M=A (DemonCrusade ZE). Player multiplies two consequences to surface A.
+' participants: person, RNG
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+-1		"interaction":"1"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"vampire"	"vs":"knight"
+1		"interaction":"1"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"knight"	"vs":"vampire"
+4		"interaction":"2"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"vampire"	"vs":"shield"
+1		"interaction":"2"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"shield"	"vs":"vampire"
+-30		"interaction":"3"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"vampire"	"vs":"priest"
+0.1		"interaction":"3"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"priest"	"vs":"vampire"
+3		"interaction":"4"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"ghoul"	"vs":"knight"
+1		"interaction":"4"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"knight"	"vs":"ghoul"
+-2		"interaction":"5"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"ghoul"	"vs":"shield"
+1		"interaction":"5"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"shield"	"vs":"ghoul"
+-1		"interaction":"6"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"ghoul"	"vs":"priest"
+1		"interaction":"6"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"priest"	"vs":"ghoul"
+-2		"interaction":"7"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"zombie"	"vs":"knight"
+1		"interaction":"7"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"knight"	"vs":"zombie"
+-2		"interaction":"8"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"zombie"	"vs":"shield"
+1		"interaction":"8"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"shield"	"vs":"zombie"
+4		"interaction":"9"	"thinker":"person"	"faction":"Shared"	"pool":"point"	"option":"zombie"	"vs":"priest"
+1		"interaction":"9"	"thinker":"RNG"	"faction":"Shared"	"pool":"point"	"option":"priest"	"vs":"zombie"

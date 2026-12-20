@@ -1,0 +1,24 @@
+﻿' tier: I_MageKnight
+' module: tier_i_mage_vs_knight
+' description: Mage vs Knight — non-zero diagonal (Mheal/Mreflec/Mpyro)
+' participants: RNG, person
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"	"participant"
+2		"interaction":"1"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mheal"	"vs":"Kpotion"	"participant":"Mage"
+2		"interaction":"1"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kpotion"	"vs":"Mheal"	"participant":"Knight"
+2		"interaction":"2"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mheal"	"vs":"Kshield"	"participant":"Mage"
+1		"interaction":"2"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kshield"	"vs":"Mheal"	"participant":"Knight"
+-1		"interaction":"3"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mheal"	"vs":"Kmelee"	"participant":"Mage"
+0		"interaction":"3"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kmelee"	"vs":"Mheal"	"participant":"Knight"
+-1		"interaction":"4"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mreflec"	"vs":"Kpotion"	"participant":"Mage"
+0		"interaction":"4"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kpotion"	"vs":"Mreflec"	"participant":"Knight"
+-3		"interaction":"5"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mreflec"	"vs":"Kshield"	"participant":"Mage"
+-3		"interaction":"5"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kshield"	"vs":"Mreflec"	"participant":"Knight"
+0		"interaction":"6"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mreflec"	"vs":"Kmelee"	"participant":"Mage"
+-1		"interaction":"6"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kmelee"	"vs":"Mreflec"	"participant":"Knight"
+-1		"interaction":"7"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mpyro"	"vs":"Kpotion"	"participant":"Mage"
+-2		"interaction":"7"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kpotion"	"vs":"Mpyro"	"participant":"Knight"
+-2		"interaction":"8"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mpyro"	"vs":"Kshield"	"participant":"Mage"
+-1		"interaction":"8"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kshield"	"vs":"Mpyro"	"participant":"Knight"
+-3		"interaction":"9"	"thinker":"person"	"faction":"Mage"	"pool":"HP"	"option":"Mpyro"	"vs":"Kmelee"	"participant":"Mage"
+-3		"interaction":"9"	"thinker":"RNG"	"faction":"Knight"	"pool":"HP"	"option":"Kmelee"	"vs":"Mpyro"	"participant":"Knight"

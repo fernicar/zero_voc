@@ -1,0 +1,24 @@
+﻿' tier: M_ClippedRPS
+' module: tier_m_mods
+' description: ClippedRPS — scale-mod 0.5
+' participants: RNG, person
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+0	[scale:0.5]	"interaction":"1"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Rock"	"vs":"Rock"
+0	[scale:0.5]	"interaction":"1"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Rock"	"vs":"Rock"
+-4	[scale:0.5]	"interaction":"2"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Rock"	"vs":"Paper"
+4	[scale:0.5]	"interaction":"2"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Paper"	"vs":"Rock"
+4	[scale:0.5]	"interaction":"3"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Rock"	"vs":"Scissors"
+-4	[scale:0.5]	"interaction":"3"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Scissors"	"vs":"Rock"
+4	[scale:0.5]	"interaction":"4"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Paper"	"vs":"Rock"
+-4	[scale:0.5]	"interaction":"4"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Rock"	"vs":"Paper"
+0	[scale:0.5]	"interaction":"5"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Paper"	"vs":"Paper"
+0	[scale:0.5]	"interaction":"5"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Paper"	"vs":"Paper"
+-4	[scale:0.5]	"interaction":"6"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Paper"	"vs":"Scissors"
+4	[scale:0.5]	"interaction":"6"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Scissors"	"vs":"Paper"
+-4	[scale:0.5]	"interaction":"7"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Scissors"	"vs":"Rock"
+4	[scale:0.5]	"interaction":"7"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Rock"	"vs":"Scissors"
+4	[scale:0.5]	"interaction":"8"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Scissors"	"vs":"Paper"
+-4	[scale:0.5]	"interaction":"8"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Paper"	"vs":"Scissors"
+0	[scale:0.5]	"interaction":"9"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"Scissors"	"vs":"Scissors"
+0	[scale:0.5]	"interaction":"9"	"thinker":"RNG"	"faction":"Player"	"pool":"point"	"option":"Scissors"	"vs":"Scissors"

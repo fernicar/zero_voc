@@ -1,0 +1,24 @@
+﻿' tier: H_RPSDual
+' module: tier_h_decoupled
+' description: RPS Dual — decoupled complementary tables, net diff = RPS
+' participants: RNG, person
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"pool"	"option"	"vs"
+0		"interaction":"1"	"thinker":"person"	"pool":"point"	"option":"Rock"	"vs":"Rock"
+0		"interaction":"1"	"thinker":"RNG"	"pool":"point"	"option":"Rock"	"vs":"Rock"
+0		"interaction":"2"	"thinker":"person"	"pool":"point"	"option":"Rock"	"vs":"Paper"
+1		"interaction":"2"	"thinker":"RNG"	"pool":"point"	"option":"Paper"	"vs":"Rock"
+1		"interaction":"3"	"thinker":"person"	"pool":"point"	"option":"Rock"	"vs":"Scissors"
+0		"interaction":"3"	"thinker":"RNG"	"pool":"point"	"option":"Scissors"	"vs":"Rock"
+1		"interaction":"4"	"thinker":"person"	"pool":"point"	"option":"Paper"	"vs":"Rock"
+0		"interaction":"4"	"thinker":"RNG"	"pool":"point"	"option":"Rock"	"vs":"Paper"
+0		"interaction":"5"	"thinker":"person"	"pool":"point"	"option":"Paper"	"vs":"Paper"
+0		"interaction":"5"	"thinker":"RNG"	"pool":"point"	"option":"Paper"	"vs":"Paper"
+0		"interaction":"6"	"thinker":"person"	"pool":"point"	"option":"Paper"	"vs":"Scissors"
+1		"interaction":"6"	"thinker":"RNG"	"pool":"point"	"option":"Scissors"	"vs":"Paper"
+0		"interaction":"7"	"thinker":"person"	"pool":"point"	"option":"Scissors"	"vs":"Rock"
+1		"interaction":"7"	"thinker":"RNG"	"pool":"point"	"option":"Rock"	"vs":"Scissors"
+1		"interaction":"8"	"thinker":"person"	"pool":"point"	"option":"Scissors"	"vs":"Paper"
+0		"interaction":"8"	"thinker":"RNG"	"pool":"point"	"option":"Paper"	"vs":"Scissors"
+0		"interaction":"9"	"thinker":"person"	"pool":"point"	"option":"Scissors"	"vs":"Scissors"
+0		"interaction":"9"	"thinker":"RNG"	"pool":"point"	"option":"Scissors"	"vs":"Scissors"

@@ -1,0 +1,7 @@
+﻿' tier: A_HardCandy
+' module: tier_a_hard_candy
+' description: Hard Candy Bag — deterministic +1, 1 option
+' participants: person
+' num_interactions: 1
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+1		"interaction":"1"	"thinker":"person"	"faction":"Player"	"pool":"point"	"option":"guess hard candy"	"vs":"deterministic"

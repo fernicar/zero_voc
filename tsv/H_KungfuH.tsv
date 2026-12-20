@@ -1,0 +1,24 @@
+﻿' tier: H_KungfuH
+' module: tier_h_decoupled
+' description: Kung-fu vs Taekwondo (H) — decoupled dual-lookup
+' participants: RNG, person
+' num_interactions: 9
+'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
+0		"interaction":"1"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"punch"	"vs":"punch"
+0		"interaction":"1"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"punch"	"vs":"punch"
+2		"interaction":"2"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"punch"	"vs":"grab"
+1		"interaction":"2"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"grab"	"vs":"punch"
+1		"interaction":"3"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"punch"	"vs":"kick"
+2		"interaction":"3"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"kick"	"vs":"punch"
+2		"interaction":"4"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"grab"	"vs":"punch"
+3		"interaction":"4"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"punch"	"vs":"grab"
+0		"interaction":"5"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"grab"	"vs":"grab"
+0		"interaction":"5"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"grab"	"vs":"grab"
+2		"interaction":"6"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"grab"	"vs":"kick"
+1		"interaction":"6"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"kick"	"vs":"grab"
+4		"interaction":"7"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"kick"	"vs":"punch"
+3		"interaction":"7"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"punch"	"vs":"kick"
+1		"interaction":"8"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"kick"	"vs":"grab"
+2		"interaction":"8"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"grab"	"vs":"kick"
+0		"interaction":"9"	"thinker":"person"	"faction":"Kung-fu"	"pool":"health"	"option":"kick"	"vs":"kick"
+0		"interaction":"9"	"thinker":"RNG"	"faction":"Taekwondo"	"pool":"health"	"option":"kick"	"vs":"kick"
