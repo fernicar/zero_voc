@@ -1,0 +1,32 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local build archives & scratch files
+# (GitHub Releases / Zenodo auto-generate zips, so don't commit zips into git)
+*.zip
+*.log
+*.tmp
+
+# Editor & OS junk
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Uncomment later if/when you add Lean 4 proofs:
+# .lake/
