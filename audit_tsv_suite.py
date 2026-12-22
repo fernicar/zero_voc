@@ -48,12 +48,65 @@ def _parse_exact_fraction(tok: str) -> Optional[Fraction]:
         return None
 
 
+def _extract_tags(cols: List[str]) -> Dict[str, str]:
+    tags: Dict[str, str] = {}
+    for cell in cols[2:]:
+        c = cell.strip()
+        if ":" not in c:
+            continue
+        k, v = c.split(":", 1)
+        tags[k.strip().strip('"')] = v.strip().strip('"')
+    return tags
+
+
+def _detect_ledger_redundancy(
+    rows_by_iid: Dict[str, Dict[str, Fraction]],
+    thinkers: List[str],
+    n_pools: int,
+    unknown_mod: bool,
+) -> Tuple[Optional[str], int]:
+    """Detect exact affine / constant-sum functional dependency across participant ledgers."""
+    if unknown_mod or len(thinkers) < 2 or n_pools != 1 or not rows_by_iid:
+        return None, 0
+    complete = [d for d in rows_by_iid.values() if len(d) == len(thinkers)]
+    if len(complete) < 2:
+        return None, 0
+
+    sums = {sum(d.values(), Fraction(0, 1)) for d in complete}
+    if len(sums) == 1:
+        c = next(iter(sums))
+        tag = "ZERO-SUM-DUAL" if c == 0 else f"CONSTANT-SUM-DUAL({c})"
+        return tag, 1
+
+    if len(thinkers) == 2:
+        t0, t1 = thinkers[0], thinkers[1]
+        pairs = [(d[t0], d[t1]) for d in complete]
+        x0, y0 = pairs[0]
+        diff_pt = next(((x, y) for x, y in pairs[1:] if x != x0), None)
+        if diff_pt is None:
+            if len({y for _, y in pairs}) == 1:
+                return "AFFINE-LEDGER-DUAL", 1
+        else:
+            x1, y1 = diff_pt
+            alpha = (y1 - y0) / (x1 - x0)
+            beta = y0 - alpha * x0
+            if all(y == alpha * x + beta for x, y in pairs):
+                return f"AFFINE-LEDGER-DUAL({alpha}x+{beta})", 1
+
+    return None, 0
+
+
 def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: bool) -> dict:
-    """Measure exact rational Coefficient Height (bit-complexity) & Syntactic Packing cost."""
+    """Measure exact rational Coefficient Height, Syntactic Packing, and Affine Ledger Redundancy."""
     max_height = 1
     max_mod_depth = 0
     distinct_mods = set()
     has_decimal_mod = False
+    unknown_mod = False
+
+    rows_by_iid: Dict[str, Dict[str, Fraction]] = {}
+    thinkers_seen = set()
+    pools_seen = set()
 
     for raw_line in text.splitlines():
         line = raw_line.strip()
@@ -63,6 +116,7 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
         if not cols:
             continue
         val = _parse_exact_fraction(cols[0])
+        eff_val = val
         if val is not None:
             max_height = max(max_height, abs(val.numerator), val.denominator)
         if len(cols) >= 2 and cols[1].strip():
@@ -74,7 +128,8 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
                 max_mod_depth = max(max_mod_depth, len(ops))
                 for op in ops:
                     if ":" in op:
-                        _, arg = op.split(":", 1)
+                        op_name, arg = op.split(":", 1)
+                        op_name = op_name.strip().lower()
                         arg = arg.strip()
                         if "." in arg:
                             has_decimal_mod = True
@@ -82,6 +137,26 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
                             f = _parse_exact_fraction(sub)
                             if f is not None:
                                 max_height = max(max_height, abs(f.numerator), f.denominator)
+                        arg_f = _parse_exact_fraction(arg)
+                        if eff_val is not None and arg_f is not None and op_name == "offset":
+                            eff_val = eff_val + arg_f
+                        elif eff_val is not None and arg_f is not None and op_name == "scale":
+                            eff_val = eff_val * arg_f
+                        else:
+                            unknown_mod = True
+                    else:
+                        unknown_mod = True
+
+        if not is_monomial_basis and eff_val is not None:
+            tags = _extract_tags(cols)
+            iid = tags.get("interaction")
+            th = tags.get("thinker")
+            pl = tags.get("pool", "")
+            if iid and th:
+                thinkers_seen.add(th)
+                pools_seen.add(pl)
+                rows_by_iid.setdefault(iid, {})
+                rows_by_iid[iid][th] = rows_by_iid[iid].get(th, Fraction(0, 1)) + eff_val
 
     bit_height = max(1, max_height.bit_length())
     packing_cost = 0
@@ -92,12 +167,22 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
     if has_decimal_tokens or has_decimal_mod:
         packing_cost += 1
 
+    redundancy_tag: Optional[str] = None
+    redundancy_cost = 0
+    if not is_monomial_basis:
+        redundancy_tag, redundancy_cost = _detect_ledger_redundancy(
+            rows_by_iid, sorted(thinkers_seen), len(pools_seen), unknown_mod
+        )
+        packing_cost += redundancy_cost
+
     return {
         "max_height": max_height,
         "bit_height": bit_height,
         "max_mod_depth": max_mod_depth,
         "distinct_mods": len(distinct_mods),
         "packing_cost": packing_cost,
+        "redundancy_tag": redundancy_tag,
+        "redundancy_cost": redundancy_cost,
         "has_decimal_mod": has_decimal_mod,
         "syntactic_cost": bit_height + packing_cost,
     }
@@ -286,6 +371,8 @@ def _audit_file_detailed(path: Path, print_details: bool = True) -> dict:
     if eng.distinct_values("coset"):
         disguises.append("HIDDEN-3WAY-COSETS")
         score += 2
+    if prof["redundancy_tag"]:
+        disguises.append(prof["redundancy_tag"])
     if prof["distinct_mods"] >= 2:
         disguises.append(f"MBA-PACKING({prof['distinct_mods']}x{prof['max_mod_depth']})")
     elif prof["max_mod_depth"] >= 1:

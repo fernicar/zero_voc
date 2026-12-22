@@ -1,6 +1,6 @@
-﻿' tier: H_RPSDual
+﻿' tier: H_RPS_Decoupled
 ' module: tier_h_decoupled
-' description: RPS Dual — decoupled complementary tables, net diff = RPS
+' description: RPS (Positive-Part Decoupled Ledgers: u1 = max(A,0), u2 = max(-A,0))
 ' participants: RNG, person
 ' num_interactions: 9
 'consequence	mod	"interaction"	"thinker"	"pool"	"option"	"vs"

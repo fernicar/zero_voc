@@ -1,6 +1,6 @@
-﻿' tier: E_RPS
+﻿' tier: E_RPS_ZeroSum
 ' module: tier_e_rps
-' description: Rock Paper Scissors (3×3 symmetric)
+' description: RPS (Classical 2-Player Zero-Sum Bridge: u2 = -u1)
 ' participants: RNG, person
 ' num_interactions: 9
 'consequence	mod	"interaction"	"thinker"	"faction"	"pool"	"option"	"vs"
