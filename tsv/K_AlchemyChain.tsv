@@ -1,5 +1,5 @@
-' tier: M_AlchemyQueue
-' module: tier_m_mods
+' tier: K_AlchemyChain
+' module: tier_k_chains
 ' description: Alchemy Queue (1-Bit Positive-Part Decoupled) — 3 Reagents x 2 Queue Orders; unsigned ledgers (u1=max(A,0), u2=max(-A,0))
 ' participants: Alchemist, Rival
 ' num_interactions: 36

@@ -1,107 +1,155 @@
-# `zero_voc` Curated Golden Mechanic Gallery (`v14.4`)
+# `zero_voc` Complete Curated Gallery (`v14.4` — 49 Files, Groups `A`–`Z3`)
 
-> **Epistemic Boundary:** Numeric columns (`Depth`, `Elegance`, `Height`, `Pack`, `Family`) are deterministic exact-rational invariants verified by `audit_tsv_suite.py` (`monoid_v14.py`). Qualitative sections (**Inferred Protocol**, **Mnemonic Cohesion**, **Playability Medium**, **Pros / Cons**) are subjective AI design reviews kept out of the raw `.tsv` data files.
+> **Epistemic Boundary:** Columns `Depth`, `Elegance`, `Height`, `Pack`, and `Family` are deterministic exact-rational invariants verified by `audit_tsv_suite.py` (`monoid_v14.py`). Columns `AI Score`, `Inferred Protocol`, `Mnemonic Cohesion`, `Playability Medium`, and `Pros / Cons` are qualitative AI design critiques kept outside the raw `.tsv` data files.
 
 ## Playability Medium Scale
-- **Beans & Bottlecaps:** Playable face-to-face with hands, 1 die, or a small pile of tokens; zero mental arithmetic beyond counting `0–3`.
+- **Beans & Bottlecaps:** Playable live with hands, 1 coin/die, or a handful of tokens; zero charts or calculators.
 - **Card + Tokens:** Playable live with a small 1-page reference chart and counters (no calculator needed).
-- **Calculator / Code:** Requires software, symbolic integration, or large-table lookup to resolve.
+- **Calculator / Code:** Requires software, symbolic integration, or large-table lookup.
 
 ---
 
-## Summary Leaderboard (Selected Golden Mechanics & Anchors)
+## All-Groups Master Scoreboard (`A` through `Z3`)
 
-| Mechanic | Family | Depth | Elegance | Height / Pack | Medium | Mnemonic Cohesion |
-| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| `I_CrownHierarchy.tsv` | `BULLETPROOF-ORBIT` | `L4-Boss(9)` | `S-Gem(9)` | `H=1 (1b), P=0` | Card + Tokens | **Medium** (1 Apex vs 3 Wardens vs 3 Raiders; Warden-vs-Raider edges need a small diagram) |
-| `I_Attrition.tsv` / `I_AttritionBase.tsv` | `EQUAL-AVERAGE` | `L4-Boss(9)` | `S-Gem(3)` | `H=5..6 (3b), P=0` | Card + Tokens | **High** (Healer stalls, Shields cycle, DPS bleeds both sides) |
-| `J_3S_CommonsTrap.tsv` | `EQUAL-AVERAGE` | `L3-Advanced(6)` | `S-Gem(3)` | `H=3 (2b), P=0` | **Beans & Bottlecaps** | **High** (Harvest enriches the commons, Scorch ruins it; pairwise RPS edge) |
-| `H_ParallelCoupled.tsv` | `BULLETPROOF-ORBIT` | `L3-Advanced(6)` | `S-Gem(3)` | `H=3 (2b), P=0` | **Beans & Bottlecaps** | **High** (One fair `d6`: bet on parity vs. low/mid/high range) |
-| `M_AlchemyQueue.tsv` | `BULLETPROOF-ORBIT` | `L3-Advanced(8)` | `S-Gem(8)` | `H=1 (1b), P=0` | **Beans & Bottlecaps** | **Medium** (Prime beats Invert on every reagent, but cross-element sweeps need learning) |
-| `N_ThreeParties.tsv` | `EQUAL-AVERAGE` | `L3-Advanced(7)` | `A-Elegant(7/3)` | `H=4 (3b), P=0` | Card + Tokens | **High** (Archers/Healers/Lancers feed reload $\to$ faith $\to$ stamina $\to$ reload) |
-| `L_HubBulletproof.tsv` | `BULLETPROOF-ORBIT` | `L3-Advanced(6)` | `S-Gem(3)` | `H=3 (2b), P=0` | **Beans & Bottlecaps** | **Medium** (Explicit menu of 3 subgames of sizes 3, 6, 9) |
-| `M_SithVsJedi.tsv` | `EQUAL-AVERAGE` | `L1-Intro(3)` | `B-Clean(3/2)` | `H=3 (2b), P=0` | **Beans & Bottlecaps** | **High** (4-node saber Matching Pennies + high-variance Force coin clash) |
-| `J_3S_Continuous3B_Poly.tsv` | `BULLETPROOF-CONTINUOUS` | `L4-Boss(9)` | `S-Gem(3)` | `H=4 (3b), P=0` | Calculator / Code | **Low** (Pure continuous polynomial on `[0,1]^3`; abstract math object) |
-| `Z3_Haar27.tsv` | `BULLETPROOF-ORBIT` | `L4-Boss(10)` | `A-Elegant(2)` | `H=25 (5b), P=0` | Calculator / Code | **Low** (27×27 Haar coset kernel; requires software lookup) |
-| `E_RPS_ZeroSum.tsv` $\to$ `H_RPS_Decoupled.tsv` | `BULLETPROOF-ORBIT` | `L1(2)` $\to$ `L1(3)` | `B(1)` $\to$ `S(3)` | `H=1, P=1` $\to$ `P=0` | **Beans & Bottlecaps** | **Low-Medium** (Rock/Scissors intuitive; "Paper covers Rock" is forced) |
+| Group | Files | Best Verified Invariant | Medium | Mnemonic Cohesion | AI Score | Core Role |
+| :---: | :--- | :--- | :--- | :--- | :---: | :--- |
+| **`I`** | `I_CrownHierarchy`, `I_Attrition*`, `I_MageKnight`, `I_KungfuI`, `I_DemonCrusade`, `I_RPSPosDiag` | `L4(9) S-Gem(9)` / `S-Gem(3)` (`P=0`) | Card + Tokens | **Very High** (`Attrition`, `MageKnight`) / **Med** (`Crown`) | **9.4 / 10** | Peak single-table traps (`NON-UNIFORM-MARGINALS` & `NON-VERTEX-TRANSITIVE`) |
+| **`J`** | `J_3S_CommonsTrap`, `J_3S_LoneHero`, `J_BeastSwarmA/B`, `J_3S_Discrete2A`, `J_3S_Cycle2B`, `J_3S_Continuous3A/3B` | `L4(9) S-Gem(3)` / `S-Gem(4)` (`P=0`) | Beans $\to$ Code | **Very High** (`LoneHero`, `CommonsTrap`) / **Low** (`Poly`) | **9.1 / 10** | Most versatile group: 3-seat tensors, asymmetric 2×3, continuous `[0,1]^3` |
+| **`N`** | `N_ThreeParties` | `L3(7) A-Elegant(7/3)` (`H=4, P=0`) | Card + Tokens | **Very High** | **9.0 / 10** | Unique perpendicular 3-pool Petri-net flux conservation (`4,4,4`) |
+| **`H`** | `H_ParallelCoupled`, `H_RPS_Decoupled`, `H_ParallelIndep`, `H_KungfuH` | `L3(6) S-Gem(3)` (`H=1..3, P=0`) | **Beans & Bottlecaps** | **High** | **8.8 / 10** | Architectural inflection point (`Pack=0`, factored `d6 = d2 × d3`) |
+| **`Z3`** | `Z3_Haar27` | `L4(10) A-Elegant(2)` (`H=25, P=0`) | Calculator / Code | **Low** | **8.7 / 10** | Theoretical depth ceiling (27×27 Q-rank 26, hidden 3-way cosets) |
+| **`L`** | `L_CoupledArenas`, `L_HubBulletproof`, `L_Hub` | `L3(7) S-Gem(7/2)` (`H=2..3, P=0`) | Beans / Card | **Medium-High** | **8.6 / 10** | Heterogeneous subgame branching (`3/4/6` coupled, `3/6/9` hub) |
+| **`K`** | `K_AlchemyChain`, `K_ChainAmbush`, `K_Chain` | `L3(8) S-Gem(8)` (`H=1, P=0`) | Beans / Card | **Medium-High** | **8.3 / 10** | 2-stage sequential/factored chains (`BULLETPROOF-ORBIT`) |
+| **`O`** | `O_Fusion` | `L3(6) B-Clean(3/2)` (`H=5, P=1`) | Card + Tokens | **High** | **7.4 / 10** | Asymmetric 6×5 `d6` subset-fusion betting (`5:1`, `2:1`, `1:5`) |
+| **`F`** | `F_CrippledRPS`, `F_PhantomCoin` | `L1(3) B-Clean(3/2)` (`H=1, P=1`) | **Beans & Bottlecaps** | **High** | **7.2 / 10** | Breaks square-matrix & no-decoy assumptions |
+| **`T`** | `T_Diff/Sum/MorphRPSDC`, `T_RepairM`, `T_SharedM` | 3 `L1(3)` + 2 `TRAP` | Calculator / Code | **Low** | **7.0 / 10** | Algebraic composition probes & adversarial fraud traps |
+| **`G`** | `G_DiceGuess`, `G_DiceRace` | `L2(5) B-Clean(5/3)` (`H=2..4, P=1`) | **Beans & Bottlecaps** | **High** | **6.8 / 10** | Asymmetric-payout casino odds (`+2/-1`, `+4/-2`) |
+| **`P`** | `P_DynamicDiagonal` | `L3(6) C-Packed(3/4)` (`H=114, P=1`) | Calculator / Code | **Low-Medium** | **6.6 / 10** | Exact column-compensation theorem (`c_j`), high rational height |
+| **`E`** | `E_RPS_ZeroSum`, `E_RPSLS` | `L3(6) S-Gem(3)` (`H=1, P=1`) | **Beans & Bottlecaps** | **Low-Medium** | **6.5 / 10** | Classical zero-sum cyclic tournament bridge |
+| **`C`** | `C_Oneself` | `L1(2) A-Elegant(2)` (`H=1, P=0`) | **Beans & Bottlecaps** | **Medium-High** | **6.5 / 10** | Time-duality / phantom-opponent coin flip |
+| **`KL`** | `KL_ThreeParties` | `L2(4) B-Clean(4/3)` (`H=4, P=0`) | Card + Tokens | **High** | **6.5 / 10** | Cosmetic-pool bridge into `N_ThreeParties` |
+| **`M`** | `M_SithVsJedi`, `M_ClippedRPS`, `M_ImplicitCoin`, `M_WaitingLine` | `M_Sith`: `L1(3) B(3/2)`; mods: `C-Packed` | **Beans & Bottlecaps** | **High** (`Sith`) / **Low** (`mods`) | **6.0 / 10** | `M_SithVsJedi` (`7.8/10`) shines; affine `mod` wrappers (`4.5/10`) are tedium |
+| **`B`** | `B_CoinFlip` | `L0(1) B-Clean(1)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **5.5 / 10** | Minimal 1-seat fair-lottery baseline |
+| **`D`** | `D_CoinOpponent` | `L0(1) C-Packed(1/2)` (`H=1, P=1`) | **Beans & Bottlecaps** | **High** | **5.0 / 10** | Minimal 2-seat Matching Pennies 4-cycle bridge (`ZERO-SUM-DUAL`) |
+| **`A`** | `A_HardCandy` | `L0(0) 0-Trivial(0)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **4.5 / 10** | Degenerate 1-action axiom anchor (`|A| = 1`) |
 
 ---
 
-## Detailed Design Critiques
+## Group-by-Group Qualitative Critique
 
-### 1. `I_CrownHierarchy.tsv` — Unique Non-Vertex-Transitive 3-Regular 7-Tournament ($R_7^{\text{asym}}$)
-- **Inferred Protocol:** 2 players simultaneously reveal 1 of 7 role cards (`Crown`, `Warden A/B/C`, `Raider A/B/C`). Winner takes `1` bean; draws pay `0` to both.
-- **Mnemonic Cohesion:** **Medium.** The macro triangle (`Crown > all Wardens`, `all Raiders > Crown`, Wardens beat 2 Raiders) is memorable, while the exact 2-of-3 Warden-vs-Raider pairing needs a printed wheel.
-- **Playability Medium:** **Card + Tokens** (pure `0/1` beans, tiny 7-card deck).
-- **Analyst Trap:** Rotational/circulant symmetry fails—`Crown`, `Warden`, and `Raider` have strictly non-isomorphic induced 2-hop neighborhoods (`[1,1,1]` vs `[0,1,2]`), baiting graph-centrality analysts into thinking one role class must dominate—yet all 7 cards share the exact `3/7` binary Bulletproof PMF.
-- **Pros:** 1-bit binary (`H=1`), `Pack=0`, `BULLETPROOF-ORBIT`, genuinely non-circulant.
-- **Cons:** 7-card matchup table cannot be memorized purely from intuition; all payoffs are uniform `0/1` so there is no own-ledger magnitude illusion.
+### Group `A` — `A_HardCandy.tsv` (**AI Score: `4.5 / 10`**)
+- **Verified:** `L0(0) | 0-Trivial(0) | H=1, P=0 | Trivial Constant (1-Action)`.
+- **Inferred Protocol:** Reach into a bag of identical candies; take `1`.
+- **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
+- **Pros / Cons:** Cleanest boundary axiom proving `|A| = 1` gives `VoC = 0` trivially; zero deception by design.
 
-### 2. `I_Attrition.tsv` & `I_AttritionBase.tsv` — Symmetric General-Sum Non-Uniform Marginal Trap
-- **Inferred Protocol:** 2 players simultaneously pick 1 of 7 RPG classes from one shared $7 \times 7$ table (`u1 = A[i,j]`, `u2 = A[j,i]`) and adjust HP tokens accordingly.
-- **Mnemonic Cohesion:** **High.** Class archetypes match behavior cleanly: `Healer` sustains both players, `Shields` counter `DPS` and cycle among themselves, `DPS` rushes `Healer` and accelerates mutual attrition.
-- **Playability Medium:** **Card + Tokens** (small integers `-3..5`, needs the $7 \times 7$ reference sheet).
-- **Analyst Trap:** Presented with a single table $A$, analysts with a classical zero-sum reflex sum rows and see `Healer` (`+6` vs `-5` in Base; `-1` vs `-12` in Attrition) as overwhelmingly dominant—missing that $A\mathbf{1} = A^T\mathbf{1}$ grants the opponent the exact same average heal/bleed.
-- **Pros:** Arguably the strongest psychological single-table trap in the repo; combines `[NON-UNIFORM-MARGINALS]` with `[NON-VERTEX-TRANSITIVE(roles=3)]`.
-- **Cons:** `FAMILY:EQUAL-AVERAGE` with `[VARYING-MUTUAL-DRIFT]`—sensitive to outer supergame rules (e.g., first-to-0 HP knockouts break indifference if HP differs).
+### Group `B` — `B_CoinFlip.tsv` (**AI Score: `5.5 / 10`**)
+- **Verified:** `L0(1) | B-Clean(1) | H=1, P=0 | BULLETPROOF-ORBIT`.
+- **Inferred Protocol:** Call `Heads` or `Tails`; flip 1 fair coin against `RNG`.
+- **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
+- **Pros / Cons:** Canonical 1-bit `BULLETPROOF-ORBIT` baseline; completely transparent (zero bait to calculate).
 
-### 3. `J_3S_CommonsTrap.tsv` — 3-Player Simultaneous General-Sum Tensor
-- **Inferred Protocol:** 3 players (`Crown`, `Guild`, `Order`) simultaneously reveal 1 of 3 cards (`Harvest`, `Guard`, `Scorch`). Each resolves two tiny rules using beans: (a) pairwise cycle (`Harvest > Guard > Scorch > Harvest`, $\pm 1$ per neighbor), plus (b) shared commons bonus (`+1` to everyone if `Harvest` outnumbers `Scorch`, `-1` to everyone if `Scorch` outnumbers `Harvest`).
-- **Mnemonic Cohesion:** **High.** The rule fits in two sentences with zero lookup table: cooperating (`Harvest`) lifts everyone while risking raids (`Scorch`); `Scorch` raids `Harvest` while degrading the commons.
-- **Playability Medium:** **Beans & Bottlecaps** (`3` gestures/cards, integers `-3..3`, completely playable in a pub with zero charts).
-- **Analyst Trap:** Computing own expectation gives `Harvest = +5/9`, `Guard = 0`, `Scorch = -5/9`—a `+10/9` own-ledger spread that looks like an obvious dominant strategy, yet all 3 seats tie identically in expectation under every choice.
-- **Pros:** True $N = 3$ general-sum tensor, zero lookup table needed, tiny 2-bit integers (`H=3, Pack=0`).
-- **Cons:** `FAMILY:EQUAL-AVERAGE` (`VARYING-MUTUAL-DRIFT`); pairwise competitive core is a simple 3-cycle.
+### Group `C` — `C_Oneself.tsv` (**AI Score: `6.5 / 10`**)
+- **Verified:** `L1(2) | A-Elegant(2) | H=1, P=0 | BULLETPROOF-ORBIT [FOG-OR-PHANTOM]`.
+- **Inferred Protocol:** Single player commits against an absent/time-delayed self via a fair coin.
+- **Mnemonic & Medium:** **Medium-High** / **Beans & Bottlecaps**.
+- **Pros / Cons:** Clever conceptual framing for partial observability at 1-bit height; can be strengthened mnemonically with a concrete "sealed envelope vs. memory reset" story.
 
-### 4. `H_ParallelCoupled.tsv` — Factored `d6 = d2 × d3` Constant Joint Law
-- **Inferred Protocol:** One player picks range (`min = 1–2`, `mid = 3–4`, `max = 5–6`), opponent picks parity (`Even` / `Odd`), and a single fair `d6` is rolled. Payoffs sum `+1` for parity match and `+2` for range match (integers `0..3`).
-- **Mnemonic Cohesion:** **High.** Literally one physical `d6` decomposing cleanly into independent mod-2 and mod-3 channels.
-- **Playability Medium:** **Beans & Bottlecaps** (1 six-sided die + 3 beans).
-- **Analyst Trap:** Looks like the two bets are entangled because they share the same physical die roll; analysts search for correlated overlap edges (`Even` vs `mid`), missing exact channel independence $P(\text{parity}, \text{range}) = P(\text{parity}) P(\text{range})$.
-- **Pros:** `BULLETPROOF-ORBIT`, `H=3 (2b)`, `Pack=0`, zero-dominance product law, effortless live play.
-- **Cons:** Small action space (`2 × 3`); once `d6 = d2 × d3` clicks, the invariance is completely transparent.
+### Group `D` — `D_CoinOpponent.tsv` (**AI Score: `5.0 / 10`**)
+- **Verified:** `L0(1) | C-Packed(1/2) | H=1, P=1 | Paired Cycle (2x2, 4-cyc) [ZERO-SUM-DUAL]`.
+- **Inferred Protocol:** Two players simultaneously reveal `Heads`/`Tails`; matcher takes `1` from mismatcher (Matching Pennies).
+- **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
+- **Pros / Cons:** Essential 4-node bipartite best-response cycle anchor; penalized (`Pack=1`) solely for classical `u2 = -u1` ledger duplication.
 
-### 5. `N_ThreeParties.tsv` — Perpendicular 3-Pool Petri-Net Conservation Cycle
-- **Inferred Protocol:** Player selects a squad (`Archers`, `Healers`, `Lancers`) and stance (`Attack`/`Defend`) against a boss action + fair coin flip, tracking 4 separate token piles (`HP`, `reload`, `faith`, `stamina`).
-- **Mnemonic Cohesion:** **High.** Each party burns its own resource and generates the next party's resource (`reload -> faith -> stamina -> reload`, exact flux `4, 4, 4`).
-- **Playability Medium:** **Card + Tokens** (4 colored token piles + 1 coin + small reference card).
-- **Analyst Trap:** Incompatible resource pools invite currency-conversion heuristics and unit-mixing errors (`gain / total_gain`), hiding exact unit-safe Petri-net flux balance.
-- **Pros:** Unique multi-pool conservation topology in the suite; tiny 3-bit integers (`H=4, Pack=0`).
-- **Cons:** One-sided `ZERO-VOC` (`person` only) and `VARYING-MUTUAL-DRIFT`.
+### Group `E` — `E_RPS_ZeroSum.tsv`, `E_RPSLS.tsv` (**AI Score: `6.5 / 10`**)
+- **Verified:** `E_RPS_ZeroSum`: `L1(2) B(1)`; `E_RPSLS`: `L3(6) S-Gem(3)` (`H=1, P=1 [ZERO-SUM-DUAL]`).
+- **Inferred Protocol:** Simultaneous 3- or 5-gesture hand reveal; winner collects `1` from loser.
+- **Mnemonic & Medium:** **Low-Medium** ("Paper covers Rock" and several Lizard/Spock edges feel arbitrary) / **Beans & Bottlecaps**.
+- **Pros / Cons:** Classic odd cyclic tournament bridge (12 cycles in `E_RPSLS` at 1-bit height); both are vertex-transitive circulants with `[ZERO-SUM-DUAL]` redundancy.
 
-### 6. `M_AlchemyQueue.tsv` — 2-Stage Twisted $\mathbb{Z}_6$ Circulant (1-Bit Decoupled)
-- **Inferred Protocol:** 2 players simultaneously commit `(Reagent, Order)` from `{Ember, Frost, Spark} × {Prime, Invert}` (6 cards); winner takes `1` bean, ties pay `0`.
-- **Mnemonic Cohesion:** **Medium.** Easy hook (`Prime` beats `Invert` on all 3 same-reagent mirrors while both obey `Ember > Frost > Spark`), though cross-order sweeps require checking the rule.
-- **Playability Medium:** **Beans & Bottlecaps** (6 cards + 1 bean per clash).
-- **Analyst Trap:** Mirror-reagent dominance (`Prime > Invert` on every element) tricks analysts into assuming `Prime` strictly dominates `Invert`.
-- **Pros:** `H=1 (1b)`, `Pack=0`, `BULLETPROOF-ORBIT`, `S-Gem(8)`.
-- **Cons:** Vertex-transitive $\mathbb{Z}_6$ circulant (rotational symmetry exposes it once re-indexed); currently misfiled under `M_` despite having no `mod` column (structurally belongs in `K_`).
+### Group `F` — `F_CrippledRPS.tsv`, `F_PhantomCoin.tsv` (**AI Score: `7.2 / 10`**)
+- **Verified:** Both `L1(3) B-Clean(3/2) | H=1, P=1 | BULLETPROOF-ORBIT`.
+- **Inferred Protocol:** `F_CrippledRPS`: standard RPS where opponent is forbidden 1 gesture (`3×2`); `F_PhantomCoin`: Matching Pennies with a zero-weight decoy option (`[FOG-OR-PHANTOM]`).
+- **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
+- **Pros / Cons:** Immediately breaks the "symmetry requires square matrices" reflex (`One-Sided: person` in `F_CrippledRPS`) and introduces phantom/decoy traps; still uses constant-sum dual ledgers (`Pack=1`).
 
-### 7. `M_SithVsJedi.tsv` — Bordered Matching Pennies + Bernoulli(1/2) Force Clash
-- **Inferred Protocol:** 2 players simultaneously pick a saber stance (`swing`/`slay` vs `slash`/`spin`, 4-cycle for `2` beans) or `force` (flip a fair coin on `force_hit`/`lightsaber_hit` for `3` beans, or `1` bean on `force` vs `force`).
-- **Mnemonic Cohesion:** **High.** Classic Star Wars framing naturally explains why saber clashes are deterministic rock-vs-parry (`2`) while `force` is volatile high-stakes (`3`).
-- **Playability Medium:** **Beans & Bottlecaps** (3 gestures + 1 coin + 3 beans).
-- **Analyst Trap:** Higher payout (`3` vs `2`) makes `force` look amplified, while ragged 13/14-row encodings hide a subtle opponent-prior distortion solved cleanly at `3×3×2 = 18` uniform cells.
-- **Pros:** Clean didactic bridge mixing two elementary games (Matching Pennies + coin lottery), `H=3 (2b)`, `Pack=0`.
-- **Cons:** `FAMILY:EQUAL-AVERAGE` (`UNEQUAL-SPREAD`); low structural depth (`L1(3)`).
+### Group `G` — `G_DiceGuess.tsv`, `G_DiceRace.tsv` (**AI Score: `6.8 / 10`**)
+- **Verified:** `L2(5) B-Clean(5/3)` (`H=2, P=1`) and `B-Clean(5/4)` (`H=4, P=1`), `Bipartite Matching (3x3, SCC=6, 5 cyc)`.
+- **Inferred Protocol:** Call 1 of 3 equally likely die buckets; hit pays `+2` (or `+4`), miss pays `-1` (or `-2`).
+- **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
+- **Pros / Cons:** Asymmetric win/loss magnitudes genuinely bait players into chasing the `+2`/`+4` jackpot; `G_DiceRace` is a $2\times$ non-primitive scaling of `G_DiceGuess`, and both carry `[ZERO-SUM-DUAL]`.
 
-### 8. `L_HubBulletproof.tsv` — Ragged 3/6/9 Multi-Mechanic Hub
-- **Inferred Protocol:** Player picks 1 of 3 subgames (`RPS_Triad` with 3 outcomes, `Dice_Wheel_d6` with 6 outcomes, `Arena_3x3` with 9 outcomes) against `RNG`; payoffs in `{0, 1, 3}`.
-- **Mnemonic Cohesion:** **Medium.** Clear arcade-menu theme, though choosing between three isolated boxes makes the menu boundary obvious.
-- **Playability Medium:** **Beans & Bottlecaps** (RPS + 1 `d6` + 3 beans).
-- **Analyst Trap:** Wildly different branching factors (`3`, `6`, `9` leaves) tempt players to hunt for a better risk/reward subgame—yet all 3 spokes collapse to the exact same `{0: 1/3, 1: 1/3, 3: 1/3}` Bulletproof PMF.
-- **Pros:** `BULLETPROOF-ORBIT`, `H=3 (2b)`, `Pack=0`, directly proves `MonoidEngine` ragged-list exactness.
-- **Cons:** One-sided (`person` only); isolated spokes are easier to inspect independently than coupled products (`H_ParallelCoupled`).
+### Group `H` — `H_RPS_Decoupled.tsv`, `H_KungfuH.tsv`, `H_ParallelIndep.tsv`, `H_ParallelCoupled.tsv` (**AI Score: `8.8 / 10`**)
+- **Verified:** `H_ParallelCoupled`: `L3(6) S-Gem(3) [CONSTANT-JOINT-LAW]`; `H_RPS_Decoupled`: `L1(3) S-Gem(3)`; `H_KungfuH`: `L2(5) B(5/3) [NON-UNIFORM-MARGINALS(1..2)]`; all `Pack=0`.
+- **Inferred Protocol:** Positive-part decoupled RPS (`1` bean to winner, `0` on draw); `H_ParallelCoupled`: 1 fair `d6` simultaneously resolves a parity bet (`+1`) and a low/mid/high range bet (`+2`).
+- **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
+- **Pros / Cons:** Pivotal architectural shift eliminating zero-sum dual redundancy (`Pack=0`). `H_ParallelCoupled` (`9.2/10`) is one of the cleanest live-play `BULLETPROOF-ORBIT` traps in the repo (`d6 = d2 × d3`).
 
-### 9. `J_3S_Continuous3B_Poly.tsv` & `Z3_Haar27.tsv` — High-Ceiling Theoretical Bosses
-- **Inferred Protocol:** `Continuous3B` requires choosing a real vector $(x, y, z) \in [0, 1]^3$ evaluated via a 30-monomial polynomial; `Z3_Haar27` requires choosing 1 of 27 actions in $\mathbb{Z}_3^3$ resolved by a Q-rank-26 Haar coset kernel.
-- **Mnemonic Cohesion:** **Low.** Pure mathematical constructions rather than intuitive tabletop themes.
-- **Playability Medium:** **Calculator / Code** (unplayable with beans/bottlecaps).
-- **Pros:** `Continuous3B` proves exact symbolic `VoC = 0` over an uncountably infinite space (`H=4, S-Gem(3)`); `Z3_Haar27` achieves maximum structural depth (`L4-Boss(10)`) with hidden 3-way cosets and Q-rank 26.
-- **Cons:** High cognitive/implementation barrier for live human tabletop play (`Z3_Haar27` has `H=25, 5b` and 1,458 rows).
+### Group `I` — `I_CrownHierarchy.tsv`, `I_Attrition.tsv`, `I_AttritionBase.tsv`, `I_MageKnight.tsv`, `I_KungfuI.tsv`, `I_DemonCrusade.tsv`, `I_RPSPosDiag.tsv` (**AI Score: `9.4 / 10`**)
+- **Verified:** `I_CrownHierarchy`: `L4(9) S-Gem(9)` (`H=1, P=0`, `BULLETPROOF-ORBIT`, 124 cycles); `I_Attrition*`: `L4(9) S-Gem(3)` (`H=5..6, P=0`, `56` cycles); `I_MageKnight`: `L3(6) S-Gem(3)` (`H=3, P=0`).
+- **Inferred Protocol:** Two players simultaneously choose a class/role from one shared table (`u1 = A[i,j], u2 = A[j,i]`) and move HP/point tokens.
+- **Mnemonic & Medium:** **Very High** on `I_Attrition` (Healer/Shield/DPS roles encode tempo & counters) and `I_MageKnight` (`Mheal/Mreflec/Mpyro`); **Medium** on `I_CrownHierarchy` (7-card wheel needs a diagram) / **Card + Tokens**.
+- **Pros / Cons:** Strongest psychological and graph-theoretic group in the suite. `I_Attrition*` traps zero-sum thinkers with `[NON-UNIFORM-MARGINALS]` ($A\mathbf{1} = A^T\mathbf{1} \neq c\mathbf{1}$, `Healer +6` vs `DPS -5`), while `I_CrownHierarchy` proves a non-vertex-transitive `1+3+3` hierarchy ($R_7^{\text{asym}}$) can still be 1-bit `BULLETPROOF-ORBIT`.
 
-### 10. Bridge Anchor Pair: `E_RPS_ZeroSum.tsv` vs. `H_RPS_Decoupled.tsv`
-- **Inferred Protocol:** 2 players simultaneously show 1 of 3 hand gestures (`Rock`, `Paper`, `Scissors`). `E_RPS_ZeroSum` transfers `±1` (`u2 = -u1`); `H_RPS_Decoupled` awards `1` bean to the winner and `0` on draws (`u1 = max(A,0), u2 = max(-A,0)`).
-- **Mnemonic Cohesion:** **Low-Medium.** "Rock crushes Scissors" and "Scissors cut Paper" are natural; "Paper covers Rock" is notoriously forced.
-- **Playability Medium:** **Beans & Bottlecaps** (pure hands).
-- **Didactic Role:** Demonstrates why classical zero-sum encoding (`[ZERO-SUM-DUAL]`, `Pack=1`, `B-Clean(1)`) wastes half its rows duplicating $-u_1$, whereas positive-part decoupling (`Pack=0`, `S-Gem(3)`) eliminates affine ledger redundancy at the exact same 1-bit height.
+### Group `J` — `J_3S_LoneHero.tsv`, `J_3S_CommonsTrap.tsv`, `J_BeastSwarmA/B.tsv`, `J_3S_Discrete2A.tsv`, `J_3S_Cycle2B.tsv`, `J_3S_Continuous3A/3B_Poly.tsv` (**AI Score: `9.1 / 10`**)
+- **Verified:** `J_BeastSwarmA/B`: `L3(8) S-Gem(4)` (`H=2, P=0`); `J_3S_Continuous3B_Poly`: `L4(9) S-Gem(3)` (`H=4, P=0`); `J_3S_CommonsTrap`: `L3(6) S-Gem(3)` (`H=3, P=0`); `J_3S_LoneHero`: `L2(5) A-Elegant(5/2)` (`H=2, P=0`, 3-seat `BULLETPROOF-ORBIT`).
+- **Inferred Protocol:**
+  - `J_3S_LoneHero`: 3 players reveal `Cavalry / Archers / Pikemen`; all-same or all-distinct = `0`; 2-vs-1 majority counter takes `1` each, lone counter sweeps `2`.
+  - `J_3S_CommonsTrap`: 3 players reveal `Harvest / Guard / Scorch`; pairwise RPS (`±1`) + shared commons bonus (`±1` by `Harvest` vs `Scorch` plurality).
+  - `J_3S_Continuous3A/3B`: choose continuous sliders in `[0,1]^d` evaluated symbolically.
+- **Mnemonic & Medium:** **Very High** on `LoneHero` (`Cavalry > Archers > Pikemen`) and `CommonsTrap` (**Beans & Bottlecaps**); **Low** on `Continuous3A/3B` (**Calculator / Code**).
+- **Pros / Cons:** Widest structural range in the repo, all `Pack=0`. `LoneHero` + `CommonsTrap` are instantly playable 3-player pub games; `Cycle2B` carries higher integer height (`H=10, 4b`).
+
+### Group `K` — `K_AlchemyChain.tsv`, `K_ChainAmbush.tsv`, `K_Chain.tsv` (**AI Score: `8.3 / 10`**)
+- **Verified:** `K_AlchemyChain`: `L3(8) S-Gem(8)` (`H=1, P=0`); `K_ChainAmbush`: `L3(8) A-Elegant(8/3)` (`H=5, P=0`); `K_Chain`: `L1(3) B(3/2)` (`H=3, P=0`); all `BULLETPROOF-ORBIT [2-STAGE-CHAIN]`.
+- **Inferred Protocol:** Commit a 2-stage plan (`stage1 × stage2`, 6 combinations) simultaneously against opponent (`1` bean per win in `K_AlchemyChain`).
+- **Mnemonic & Medium:** **High** (`K_ChainAmbush`) / **Medium** (`K_AlchemyChain` mirror-order bait `Prime > Invert` is punchy, cross-element sweeps need a card) / **Beans & Bottlecaps** to **Card + Tokens**.
+- **Pros / Cons:** Clean 1-bit and 3-bit sequential `BULLETPROOF-ORBIT` traps; both 6×6 chains are vertex-transitive $\mathbb{Z}_6$ circulants once re-indexed.
+
+### Group `KL` — `KL_ThreeParties.tsv` (**AI Score: `6.5 / 10`**)
+- **Verified:** `L2(4) B-Clean(4/3) | H=4, P=0 | Nested Extensive-Form Hub (3 subgames)`.
+- **Inferred Protocol:** Select 1 of 3 party squads against boss + coin flip with 2 cosmetic pools.
+- **Mnemonic & Medium:** **High** / **Card + Tokens**.
+- **Pros / Cons:** Useful didactic bridge showing cosmetic pools before `N_ThreeParties` introduces real cross-pool flux conservation.
+
+### Group `L` — `L_CoupledArenas.tsv`, `L_HubBulletproof.tsv`, `L_Hub.tsv` (**AI Score: `8.6 / 10`**)
+- **Verified:** `L_CoupledArenas`: `L3(7) S-Gem(7/2)` (`H=3, P=0`, All-Seats `BULLETPROOF-ORBIT`, 12 cycles); `L_Hub` & `L_HubBulletproof`: `L3(6) S-Gem(3)` (`One-Sided: person`).
+- **Inferred Protocol:** `L_Hub*`: 1 player picks among 3 isolated subgames against `RNG`; `L_CoupledArenas`: **both** active seats pick 1 of 5 Arena Cards (`Flame/Stone/Tide/Wind/Grove`) whose cyclic shift selects `RPS_Triad` (3), `Two_Coins` (4), or `Dice_d6` (6).
+- **Mnemonic & Medium:** **Medium-High** (real physical randomizers: RPS, 2 coins, 1 `d6`) / **Beans & Bottlecaps** (`L_Hub*`) to **Card + Tokens** (`L_CoupledArenas`).
+- **Pros / Cons:** `L_CoupledArenas` (`8.9/10`) resolves the isolated-box weakness of `L_Hub*` by coupling both seats into All-Seats `BULLETPROOF-ORBIT` invariant under both leaf-averaging (`31/23`) and uniform opponent-prior (`27/20`).
+
+### Group `M` — `M_SithVsJedi.tsv`, `M_ClippedRPS.tsv`, `M_ImplicitCoin.tsv`, `M_WaitingLine.tsv` (**AI Score: `6.0 / 10`**)
+- **Verified:** `M_SithVsJedi`: `L1(3) B-Clean(3/2)` (`H=3, P=0`); `M_WaitingLine/ClippedRPS/ImplicitCoin`: `C-Packed(1/4..1/2)` (`Pack=1..2`).
+- **Inferred Protocol:** `M_SithVsJedi`: simultaneous saber Matching Pennies (`2` beans) or Force coin clash (`3` beans, `1` on mirror) at uniform 18-row multiplicity; `M_WaitingLine/ClippedRPS/ImplicitCoin`: syntactic `mod` wrappers over coins/RPS.
+- **Mnemonic & Medium:** **High** (`M_SithVsJedi`) / **Low** (`mod` trio) / **Beans & Bottlecaps**.
+- **Pros / Cons:** `M_SithVsJedi` (`7.8/10`) cleanly teaches composing two elementary games and uniform prior weighting; the 3 affine-mod files (`4.5/10`) demonstrate why syntactic packing creates tedium rather than structural depth.
+
+### Group `N` — `N_ThreeParties.tsv` (**AI Score: `9.0 / 10`**)
+- **Verified:** `L3(7) A-Elegant(7/3) | H=4 (3b), P=0 | PERPENDICULAR-POOL-CYCLE(reload->faith:4, faith->stamina:4, stamina->reload:4)`.
+- **Inferred Protocol:** Choose squad (`Archers`/`Healers`/`Lancers`) and stance (`Attack`/`Defend`) against boss + coin flip, tracking 4 separate token piles (`HP`, `reload`, `faith`, `stamina`).
+- **Mnemonic & Medium:** **Very High** / **Card + Tokens**.
+- **Pros / Cons:** Unique unit-safe multi-pool Petri-net conservation cycle in the entire repo; One-Sided (`person`) and `VARYING-MUTUAL-DRIFT`.
+
+### Group `O` — `O_Fusion.tsv` (**AI Score: `7.4 / 10`**)
+- **Verified:** `L3(6) B-Clean(3/2) | H=5 (3b), P=1 [ZERO-SUM-DUAL] | Asymmetric Equalizing (6x5, SCC=11, 100+ cyc)`.
+- **Inferred Protocol:** Bet on fused subsets of a fair `d6` (`g1`, `g2`, `g3&4`, `g5&6`, `g2-6`) with fair payout $N/k - 1$ (`5`, `2`, `1/5`).
+- **Mnemonic & Medium:** **High** (roulette-style odds on 1 `d6`) / **Card + Tokens**.
+- **Pros / Cons:** Clean asymmetric 6×5 subset fusion now completely free of float tokens (`1/5`); One-Sided (`person` only) and `[ZERO-SUM-DUAL]`.
+
+### Group `P` — `P_DynamicDiagonal.tsv` (**AI Score: `6.6 / 10`**)
+- **Verified:** `L3(6) C-Packed(3/4) | H=114 (7b), P=1 [ZERO-SUM-DUAL] | Asymmetric Equalizing (6x5, SCC=11, 100+ cyc)`.
+- **Inferred Protocol:** `O_Fusion` adjusted by exact per-face column compensation $c_j \in \{1/5, 11/25, -4/25\}$ to restore All-Seats `VoC=0`.
+- **Mnemonic & Medium:** **Low-Medium** / **Calculator / Code**.
+- **Pros / Cons:** Neat linear-algebra restoration of 2-sided equilibrium (now exact `Z/Q` with zero IEEE 754 drift); high rational height (`114/25`, `H=114`) limits live human playability.
+
+### Group `T` — `T_DiffRPSDC.tsv`, `T_SumRPSDC.tsv`, `T_MorphRPSDC.tsv`, `T_RepairM.tsv`, `T_SharedM.tsv` (**AI Score: `7.0 / 10`**)
+- **Verified:** 3 `ZERO-VOC` composition probes (`L1(3) C-Packed(3/4), H=5..6, P=1`) + 2 intentional `TRAP` benchmarks (`T_RepairM`, `T_SharedM [SUM-LENS-FRAUD]`).
+- **Inferred Protocol:** Engine diagnostic & adversarial probe suite.
+- **Mnemonic & Medium:** **Low** / **Calculator / Code**.
+- **Pros / Cons:** Essential adversarial guardrails verifying exploit detection, sum-lens fraud catching, and decimal-truncation rejection; not meant as playable tabletop games.
+
+### Group `Z3` — `Z3_Haar27.tsv` (**AI Score: `8.7 / 10`**)
+- **Verified:** `L4-Boss(10) A-Elegant(2) | H=25 (5b), P=0 | BULLETPROOF-ORBIT [HIDDEN-3WAY-COSETS]`.
+- **Inferred Protocol:** Two players simultaneously select 1 of 27 states in $\mathbb{Z}_3^3$, resolved by a Q-rank-26 Haar coset matrix (damage `2..25`).
+- **Mnemonic & Medium:** **Low** / **Calculator / Code**.
+- **Pros / Cons:** Highest verified structural depth in the suite (`L4-Boss(10)`) with `Pack=0` and hidden 3-way cosets; requires software lookup (`1,458` rows, `H=25`).
