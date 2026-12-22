@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 from fractions import Fraction
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -102,7 +103,7 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
     }
 
 
-def _audit_file_detailed(path: Path) -> dict:
+def _audit_file_detailed(path: Path, print_details: bool = True) -> dict:
     text = path.read_text(encoding="utf-8")
     eng = MonoidEngine.from_tsv(text, scope=path.stem)
     prof = _syntactic_profile(text, eng.is_monomial_basis, bool(eng.decimal_tokens))
@@ -117,18 +118,22 @@ def _audit_file_detailed(path: Path) -> dict:
         elegance = Fraction(0, 1) if exploitable else Fraction(score, prof["syntactic_cost"])
         tier = _obfuscation_tier(score, exploitable)
         etier = _elegance_tier(elegance, exploitable)
-        print(f"{path.name:<28s} | {tier:<18s} | {etier:<16s} | {verdict:<30s} | {shape}")
-        print(
+        line1 = f"{path.name:<28s} | {tier:<18s} | {etier:<16s} | {verdict:<30s} | {shape}"
+        line2 = (
             f"{'':28s} | Disguises: "
             + " ".join(f"[{d}]" for d in disguises)
             + f" | Height={prof['max_height']} ({prof['bit_height']}b), Pack={prof['packing_cost']}"
         )
+        if print_details:
+            print(line1)
+            print(line2)
         return {
             "name": path.name,
             "score": score,
             "elegance": elegance,
             "exploitable": exploitable,
             "prof": prof,
+            "lines": (line1, line2),
         }
 
     thinkers = eng.distinct_values("thinker")
@@ -294,32 +299,84 @@ def _audit_file_detailed(path: Path) -> dict:
     tier = _obfuscation_tier(score, exploitable)
     etier = _elegance_tier(elegance, exploitable)
     tag_str = " ".join(f"[{d}]" for d in disguises) if disguises else "[NONE]"
-    print(f"{path.name:<28s} | {tier:<18s} | {etier:<16s} | {verdict:<30s} | {shape}")
-    print(
+    line1 = f"{path.name:<28s} | {tier:<18s} | {etier:<16s} | {verdict:<30s} | {shape}"
+    line2 = (
         f"{'':28s} | Disguises: {tag_str} | "
         f"Height={prof['max_height']} ({prof['bit_height']}b), Pack={prof['packing_cost']}"
     )
+    if print_details:
+        print(line1)
+        print(line2)
     return {
         "name": path.name,
         "score": score,
         "elegance": elegance,
         "exploitable": exploitable,
         "prof": prof,
+        "lines": (line1, line2),
     }
 
 
 def audit_file(path: Path) -> Tuple[int, str]:
-    res = _audit_file_detailed(path)
+    res = _audit_file_detailed(path, print_details=True)
     return res["score"], res["name"]
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="zero_voc v14.4 Shape, Depth & Elegance Grader")
+    parser.add_argument("--all", action="store_true", help="Print every file (verbose mode)")
+    parser.add_argument("--only", type=str, default="", help="Comma-separated name substrings to print in detail")
+    args = parser.parse_args()
+
+    filters = [tok.strip().lower() for tok in args.only.split(",") if tok.strip()]
     tsv_dir = Path("tsv")
     files = sorted(tsv_dir.glob("*.tsv"))
-    print(f"=== zero_voc v14.4 Shape, Family, Structural Depth & Elegance Grader ({len(files)} files) ===\n")
-    results = [_audit_file_detailed(f) for f in files]
 
+    results = []
+    errors = []
+    for f in files:
+        try:
+            r = _audit_file_detailed(f, print_details=False)
+            results.append(r)
+        except Exception as exc:
+            errors.append((f.name, exc))
+
+    traps = [r for r in results if r["exploitable"]]
     non_traps = [r for r in results if not r["exploitable"]]
+
+    print(
+        f"=== zero_voc v14.4 Audit ({len(files)} files: "
+        f"{len(non_traps)} ZERO-VOC, {len(traps)} TRAP, {len(errors)} ERROR) ==="
+    )
+
+    if errors:
+        print("\n!!! PARSE / AUDIT ERRORS !!!")
+        for nm, exc in errors:
+            print(f"  ERROR {nm}: {exc}")
+
+    if args.all:
+        print()
+        for r in results:
+            print(r["lines"][0])
+            print(r["lines"][1])
+    elif filters:
+        matched = [r for r in results if any(tok in r["name"].lower() for tok in filters)]
+        print(f"\n--- Matching ({args.only}) [{len(matched)} files] ---")
+        for r in matched:
+            print(r["lines"][0])
+            print(r["lines"][1])
+        unexpected_traps = [r for r in traps if not r["name"].startswith("T_")]
+        if unexpected_traps:
+            print("\n!!! UNEXPECTED EXPLOITABLE FILES (Non-T_*) !!!")
+            for r in unexpected_traps:
+                print(r["lines"][0])
+    else:
+        unexpected_traps = [r for r in traps if not r["name"].startswith("T_")]
+        if unexpected_traps:
+            print("\n!!! UNEXPECTED EXPLOITABLE FILES (Non-T_*) !!!")
+            for r in unexpected_traps:
+                print(r["lines"][0])
+                print(r["lines"][1])
 
     print("\n--- Top 5 Highest Structural Depth ---")
     for r in sorted(non_traps, key=lambda x: (x["score"], x["elegance"]), reverse=True)[:5]:
@@ -342,10 +399,6 @@ def main() -> None:
             )
     else:
         print("  (none)")
-
-    print("--- Lowest Non-Trap Exercises (L0/L1 Anchors & Upgrade Candidates) ---")
-    for r in sorted((x for x in non_traps if x["score"] > 0), key=lambda x: (x["score"], x["elegance"]))[:6]:
-        print(f"  depth={r['score']:2d}  elegance={str(r['elegance']):>5s}  {r['name']}")
 
 
 if __name__ == "__main__":
