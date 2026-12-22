@@ -1,33 +1,75 @@
-"""Unified Subtraction-Free Shape & Disguise Auditor for ./tsv/*.tsv (v14.2)."""
+"""Unified Shape, Disguise, & Didactic Obfuscation Grader for ./tsv/*.tsv (v14.3)."""
 
 from __future__ import annotations
 
 from fractions import Fraction
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Tuple
 
 from monoid_v14 import MonoidEngine, all_equal
 
 
-def classify_shape_and_disguises(
-    eng: MonoidEngine,
-    thinkers: List[str],
-    parties: List[str],
-    seat_reports: Dict[str, dict],
-    dom: dict,
-    petri: dict | None,
-) -> tuple[str, str, List[str]]:
-    """Return (verdict, standard_shape_name, disguise_tags)."""
-    disguises: List[str] = []
+def _obfuscation_tier(score: int, exploitable: bool) -> str:
+    if exploitable:
+        return "TRAP"
+    if score <= 1:
+        return f"L0-Transparent({score})"
+    if score <= 3:
+        return f"L1-Intro({score})"
+    if score <= 5:
+        return f"L2-Mid({score})"
+    if score <= 8:
+        return f"L3-Advanced({score})"
+    return f"L4-Boss({score})"
 
-    # Check zero-voc status across seats
-    zv_seats = [
-        s for s, r in seat_reports.items()
-        if r["grade"] in ("ORBIT_INVARIANT", "MEAN_EQUALIZING_ONLY", "CROSS_PARITY_VARYING_DRIFT")
-    ]
+
+def audit_file(path: Path) -> Tuple[int, str]:
+    text = path.read_text(encoding="utf-8")
+    eng = MonoidEngine.from_tsv(text, scope=path.stem)
+
+    # Infinite-option continuous Monomial-Basis TSV
+    if eng.is_monomial_basis:
+        mres = eng.audit_monomial_basis()
+        verdict = "ZERO-VOC (Infinite Continuous)" if mres["zero_voc"] else "EXPLOITABLE (Non-Zero-VoC)"
+        shape = f"Continuous Polynomial {mres['basis']} ({mres['n_monomial_rows']} monomials, C={mres['constant_c']})"
+        disguises = ["INFINITE-ACTION-SPACE", "EXACT-SYMBOLIC-INTEGRAL"]
+        score = (6 + (3 if mres["n_monomial_rows"] >= 10 else 1)) if mres["zero_voc"] else 0
+        tier = _obfuscation_tier(score, not mres["zero_voc"])
+        print(f"{path.name:<28s} | {tier:<18s} | {verdict:<30s} | {shape}")
+        print(f"{'':28s} | Disguises: " + " ".join(f"[{d}]" for d in disguises))
+        return score, path.name
+
+    thinkers = eng.distinct_values("thinker")
+    parties = eng.distinct_values("party")
+    petri = None
+    exclude_pools: List[str] = []
+    if len(parties) >= 2 and "person" in thinkers:
+        petri = eng.audit_pool_petri_net(seat="person", branch_axis="party", pool_axis="pool")
+        if petri["is_perpendicular"]:
+            exclude_pools = [p for p, info in petri["pool_roles"].items() if info["is_one_to_one"]]
+
+    if len(parties) >= 2:
+        seat_reports: Dict[str, dict] = {}
+        for s in thinkers:
+            sub_reps = [eng.audit_seat(s, filter_tags={"party": p}, exclude_pools=exclude_pools) for p in parties]
+            all_cp = all(r["cross_participant_parity"] for r in sub_reps)
+            all_dc = all(r["drift_constant"] for r in sub_reps)
+            grade = "CROSS_PARITY_VARYING_DRIFT" if (all_cp and not all_dc) else ("MEAN_EQUALIZING_ONLY" if all_cp else "NON_EQUALIZING")
+            seat_reports[s] = {
+                "grade": grade, "n_choices": sum(r["n_choices"] for r in sub_reps),
+                "cross_participant_parity": all_cp, "drift_constant": all_dc,
+                "has_fog": any(r["has_fog"] for r in sub_reps),
+            }
+    else:
+        seat_reports = {s: eng.audit_seat(s, exclude_pools=exclude_pools) for s in thinkers}
+
+    dom = eng.audit_dominance_cycles(exclude_pools=exclude_pools, max_cycles=100)
+
+    zv_seats = [s for s, r in seat_reports.items() if r["grade"] in ("ORBIT_INVARIANT", "MEAN_EQUALIZING_ONLY", "CROSS_PARITY_VARYING_DRIFT")]
     degen_seats = [s for s, r in seat_reports.items() if r["grade"] == "DEGENERATE"]
     fraud_seats = [s for s, r in seat_reports.items() if r["grade"] == "OWN_LEDGER_EQUALIZING_ONLY"]
 
+    exploitable = False
     if len(degen_seats) == len(seat_reports) and degen_seats:
         verdict = "ZERO-VOC (Trivial 1-Action)"
     elif len(zv_seats) == len(seat_reports) and zv_seats:
@@ -36,106 +78,100 @@ def classify_shape_and_disguises(
         verdict = f"ZERO-VOC (One-Sided: {', '.join(zv_seats)})"
     else:
         verdict = "EXPLOITABLE (Non-Zero-VoC)"
+        exploitable = True
 
-    # Identify standard mathematical shape
     n_cyc = len(dom["cycles"])
+    cyc_lbl = f"{n_cyc}+" if dom["cycles_truncated"] else str(n_cyc)
+    scc = dom["max_scc_size"]
     n_opts = [seat_reports[s]["n_choices"] for s in thinkers if s in seat_reports]
-    if verdict.startswith("EXPLOITABLE"):
+    max_opt = max(n_opts, default=0)
+
+    if exploitable:
         shape = "Broken Symmetry / Exploitable Payoffs"
     elif len(degen_seats) == len(seat_reports):
         shape = "Trivial Constant (1-Action)"
     elif len(parties) >= 2:
-        shape = f"Nested Extensive-Form Hub ({len(parties)} subgames)"
+        shape = f"Nested Extensive-Form Hub ({len(parties)} subgames, SCC={scc})"
     elif len(thinkers) == 1:
         shape = f"Symmetric Fair Lottery ({n_opts[0]} choices)"
     elif n_cyc == 0:
-        if len(set(n_opts)) > 1:
-            shape = f"Asymmetric Hub / Zero-Dominance ({'x'.join(map(str, n_opts))})"
-        else:
-            shape = f"Null-Core Mutual Transfer ({'x'.join(map(str, n_opts))})"
+        shape = f"Zero-Dominance / Hub ({'x'.join(map(str, n_opts))})"
     elif len(set(n_opts)) > 1:
-        shape = f"Asymmetric Equalizing ({'x'.join(map(str, n_opts))}, {n_cyc} cycles via {dom['detector_used']})"
+        shape = f"Asymmetric Equalizing ({'x'.join(map(str, n_opts))}, SCC={scc}, {cyc_lbl} cyc via {dom['detector_used']})"
     else:
-        # Square N x N with cycles: distinguish cyclic tournament vs bipartite matching
         sample_len = len(dom["cycles"][0])
         if dom["detector_used"] == "floyd_o1" and sample_len % 2 == 1:
-            shape = f"Odd Cyclic Tournament ({n_opts[0]}x{n_opts[0]}, {sample_len}-cycle via floyd_o1)"
-        elif dom["detector_used"] == "floyd_o1" and sample_len % 2 == 0:
-            shape = f"Bipartite / Paired Cycle ({n_opts[0]}x{n_opts[0]}, {sample_len}-cycle via floyd_o1)"
+            shape = f"Odd Cyclic Tournament ({n_opts[0]}x{n_opts[0]}, {sample_len}-cyc via floyd_o1)"
+        elif dom["detector_used"] == "floyd_o1":
+            shape = f"Paired Cycle ({n_opts[0]}x{n_opts[0]}, {sample_len}-cyc via floyd_o1)"
         elif n_cyc == 5 and n_opts[0] == 3:
-            shape = f"Bipartite Matching / Guess-the-Target (3x3, 5 cycles via dfs)"
+            shape = "Bipartite Matching (3x3, SCC=6, 5 cyc)"
         else:
-            shape = f"Multi-Degree Cyclic Tournament ({n_opts[0]}x{n_opts[0]}, {n_cyc} cycles via dfs)"
+            shape = f"Multi-Degree Cyclic Tournament ({n_opts[0]}x{n_opts[0]}, SCC={scc}, {cyc_lbl} cyc via {dom['detector_used']})"
 
-    # Identify active disguise / obfuscation / trap tags
+    disguises: List[str] = []
+    score = 0
+    if not exploitable:
+        if max_opt >= 12:
+            score += 3
+        elif max_opt >= 5:
+            score += 2
+        elif max_opt >= 3:
+            score += 1
+        if scc >= 5 or dom["max_out_degree"] >= 2:
+            score += 2
+        elif n_cyc >= 1:
+            score += 1
+        if len(parties) >= 2 or len(set(n_opts)) > 1 or len(thinkers) >= 3:
+            score += 2
+
     if fraud_seats:
         disguises.append("SUM-LENS-FRAUD")
     if zv_seats and all(seat_reports[s]["grade"] == "ORBIT_INVARIANT" for s in zv_seats):
         disguises.append("ZERO-CAVEAT-ORBIT")
+        if scc >= 5:
+            score += 2
     if any(seat_reports[s]["grade"] == "MEAN_EQUALIZING_ONLY" for s in zv_seats):
         disguises.append("UNEQUAL-SPREAD")
+        score += 2
     if any(not seat_reports[s]["drift_constant"] for s in zv_seats):
         disguises.append("VARYING-MUTUAL-DRIFT")
+        score += 2
     root_means = [c.mean for c in eng.measure(1, axes=["thinker"]).values() if c.mean is not None]
     if zv_seats and root_means and all_equal(root_means) and root_means[0] != Fraction(0, 1):
         disguises.append(f"SHARED-OFFSET({root_means[0]})")
+        score += 1
     if any(r.get("has_fog") for r in seat_reports.values()):
         disguises.append("FOG-OR-PHANTOM")
+        score += 1
     if petri and petri["is_perpendicular"]:
         fluxes = ", ".join(f"{u}->{v}:{d['matched_flux']}" for (u, v), d in petri["edge_flux"].items())
         disguises.append(f"PERPENDICULAR-POOL-CYCLE({fluxes})")
+        score += 3
+    if eng.distinct_values("coset"):
+        disguises.append("HIDDEN-3WAY-COSETS")
+        score += 2
     if eng.decimal_tokens:
         disguises.append("DECIMAL-PRECISION-RISK")
 
-    return verdict, shape, disguises
-
-
-def audit_file(path: Path) -> None:
-    text = path.read_text(encoding="utf-8")
-    eng = MonoidEngine.from_tsv(text, scope=path.stem)
-    thinkers = eng.distinct_values("thinker")
-    parties = eng.distinct_values("party")
-
-    petri = None
-    exclude_pools: List[str] = []
-    if len(parties) >= 2 and "person" in thinkers:
-        petri = eng.audit_pool_petri_net(seat="person", branch_axis="party", pool_axis="pool")
-        if petri["is_perpendicular"]:
-            exclude_pools = [p for p, info in petri["pool_roles"].items() if info["is_one_to_one"]]
-
-    # Aggregate seat reports (if multi-party, check first subgame or full node per seat)
-    if len(parties) >= 2:
-        seat_reports = {}
-        for s in thinkers:
-            # Summarize across parties: zero-voc iff every party subgame has cross_parity
-            sub_reps = [eng.audit_seat(s, filter_tags={"party": p}, exclude_pools=exclude_pools) for p in parties]
-            all_cp = all(r["cross_participant_parity"] for r in sub_reps)
-            all_dc = all(r["drift_constant"] for r in sub_reps)
-            grade = "CROSS_PARITY_VARYING_DRIFT" if (all_cp and not all_dc) else ("MEAN_EQUALIZING_ONLY" if all_cp else "NON_EQUALIZING")
-            seat_reports[s] = {
-                "grade": grade,
-                "n_choices": sum(r["n_choices"] for r in sub_reps),
-                "cross_participant_parity": all_cp,
-                "drift_constant": all_dc,
-                "has_fog": any(r["has_fog"] for r in sub_reps),
-            }
-    else:
-        seat_reports = {s: eng.audit_seat(s, exclude_pools=exclude_pools) for s in thinkers}
-
-    dom = eng.audit_dominance_cycles(exclude_pools=exclude_pools)
-    verdict, shape, disguises = classify_shape_and_disguises(eng, thinkers, parties, seat_reports, dom, petri)
+    tier = _obfuscation_tier(score, exploitable)
     tag_str = " ".join(f"[{d}]" for d in disguises) if disguises else "[NONE]"
-
-    print(f"{path.name:<24s} | {verdict:<30s} | {shape}")
-    print(f"{'':24s} | Disguises: {tag_str}")
+    print(f"{path.name:<28s} | {tier:<18s} | {verdict:<30s} | {shape}")
+    print(f"{'':28s} | Disguises: {tag_str}")
+    return score, path.name
 
 
 def main() -> None:
     tsv_dir = Path("tsv")
     files = sorted(tsv_dir.glob("*.tsv"))
-    print(f"=== zero_voc v14.2 Shape & Disguise Classifier ({len(files)} files) ===\n")
-    for f in files:
-        audit_file(f)
+    print(f"=== zero_voc v14.3 Shape, Disguise & Didactic Obfuscation Grader ({len(files)} files) ===\n")
+    scored = [audit_file(f) for f in files]
+    print("\n--- Top 5 Highest Didactic Obfuscation ---")
+    for sc, nm in sorted(scored, reverse=True)[:5]:
+        print(f"  score={sc:2d}  {nm}")
+    print("--- Lowest Non-Trap Exercises (Candidates to Upgrade/Replace) ---")
+    for sc, nm in sorted((s, n) for s, n in scored if s > 0)[:6]:
+        print(f"  score={sc:2d}  {nm}")
 
 
 if __name__ == "__main__":

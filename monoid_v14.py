@@ -1,10 +1,9 @@
-"""Subtraction-Free Commutative Monoid Engine (zero_voc v14.1).
+"""Subtraction-Free Commutative Monoid Engine (zero_voc v14.3).
 
-Extirpates non-commutative, non-associative subtraction (A - B) from the core
-evaluator (SPARRING_DIFF Row #12). Every core operation uses ONLY:
-  1. Commutative, associative monoid addition ``+`` (CommutativeCell)
-  2. Symmetric N-ary set equality ``all_equal`` (scales to any N >= 1)
-  3. Pure order comparison ``>`` (offset-invariant dominance for any N >= 2)
+Extirpates subtraction (A - B) from the core evaluator.
+Adds iterative O(V+E) Tarjan SCC, bounded Johnson's (1975) simple-cycle finder,
+directed thinker->defender edges (for single-row positive transfer TSVs like 2B),
+and exact symbolic Monomial-Basis verification for infinite continuous spaces [0,1]^d.
 """
 
 from __future__ import annotations
@@ -76,12 +75,8 @@ COLLAPSE_PMF: Callable[[CommutativeCell], Tuple[Tuple[Fraction, Fraction], ...]]
 
 
 def all_equal(values: Iterable[Any]) -> bool:
-    """Symmetric, order-independent N-ary equivalence check."""
     vals = list(values)
-    if len(vals) <= 1:
-        return True
-    first = vals[0]
-    return all(v == first for v in vals[1:])
+    return len(vals) <= 1 or all(v == vals[0] for v in vals[1:])
 
 
 def _parse_exact(token: str) -> Optional[Fraction]:
@@ -118,7 +113,7 @@ def _apply_mods(val: Fraction, mod_str: str) -> Fraction:
 
 
 def detect_cycle_floyd(functional_next: Dict[str, str]) -> Optional[List[str]]:
-    """O(1)-memory Floyd's Tortoise & Hare — provably exact on out-degree <= 1 graphs."""
+    """O(1)-memory Floyd's Tortoise & Hare — exact on out-degree <= 1 graphs."""
     for start in sorted(functional_next):
         slow = functional_next.get(start)
         fast = functional_next.get(slow) if slow else None
@@ -137,29 +132,113 @@ def detect_cycle_floyd(functional_next: Dict[str, str]) -> Optional[List[str]]:
     return None
 
 
-def enumerate_simple_cycles_dfs(adjacency: Dict[str, set]) -> List[List[str]]:
-    """Complete min-rooted DFS enumeration for arbitrary multi-out-degree graphs."""
+def tarjan_scc(adjacency: Dict[str, set]) -> List[List[str]]:
+    """Iterative O(V + E) Tarjan Strongly Connected Components."""
+    nodes = set(adjacency.keys())
+    for tgts in adjacency.values():
+        nodes.update(tgts)
+    idx_counter = [0]
+    index: Dict[str, int] = {}
+    lowlink: Dict[str, int] = {}
+    stack: List[str] = []
+    on_stack: set = set()
+    sccs: List[List[str]] = []
+
+    for start in sorted(nodes):
+        if start in index:
+            continue
+        call_stack = [(start, iter(sorted(adjacency.get(start, ()))), True)]
+        while call_stack:
+            v, it, entering = call_stack[-1]
+            if entering:
+                index[v] = lowlink[v] = idx_counter[0]
+                idx_counter[0] += 1
+                stack.append(v)
+                on_stack.add(v)
+                call_stack[-1] = (v, it, False)
+            try:
+                w = next(it)
+                if w not in index:
+                    call_stack.append((w, iter(sorted(adjacency.get(w, ()))), True))
+                elif w in on_stack and index[w] < lowlink[v]:
+                    lowlink[v] = index[w]
+            except StopIteration:
+                call_stack.pop()
+                if lowlink[v] == index[v]:
+                    comp: List[str] = []
+                    while True:
+                        w = stack.pop()
+                        on_stack.discard(w)
+                        comp.append(w)
+                        if w == v:
+                            break
+                    sccs.append(sorted(comp))
+                if call_stack:
+                    parent = call_stack[-1][0]
+                    if lowlink[v] < lowlink[parent]:
+                        lowlink[parent] = lowlink[v]
+    return sccs
+
+
+def bounded_johnson_cycles(adjacency: Dict[str, set], max_cycles: int = 100) -> Tuple[List[List[str]], bool]:
+    """Johnson's (1975) simple-cycle finder with blocked-set pruning & cap.
+
+    Returns (cycles, truncated_bool) so dense 27+ node tournaments never hang.
+    """
     cycles: List[List[str]] = []
-    for start in sorted(adjacency):
-        on_path, path = {start}, [start]
+    truncated = False
+    nodes = sorted(adjacency.keys())
 
-        def dfs(node: str) -> None:
-            for nxt in sorted(adjacency.get(node, ())):
-                if nxt == start:
-                    cycles.append(list(path))
-                elif nxt > start and nxt not in on_path and nxt in adjacency:
-                    on_path.add(nxt)
-                    path.append(nxt)
-                    dfs(nxt)
-                    path.pop()
-                    on_path.discard(nxt)
+    for idx_s, s in enumerate(nodes):
+        if len(cycles) >= max_cycles:
+            truncated = True
+            break
+        sub = {u: [v for v in sorted(adjacency.get(u, ())) if v >= s and v in adjacency] for u in nodes[idx_s:]}
+        blocked: set = set()
+        B: Dict[str, set] = defaultdict(set)
+        stack: List[str] = []
 
-        dfs(start)
-    return cycles
+        def unblock(u: str) -> None:
+            stk = [u]
+            while stk:
+                cur = stk.pop()
+                if cur in blocked:
+                    blocked.discard(cur)
+                    stk.extend(B[cur])
+                    B[cur].clear()
+
+        def circuit(v: str) -> bool:
+            nonlocal truncated
+            if len(cycles) >= max_cycles:
+                truncated = True
+                return False
+            found = False
+            stack.append(v)
+            blocked.add(v)
+            for w in sub.get(v, ()):
+                if len(cycles) >= max_cycles:
+                    truncated = True
+                    break
+                if w == s:
+                    cycles.append(list(stack))
+                    found = True
+                elif w not in blocked:
+                    if circuit(w):
+                        found = True
+            if found:
+                unblock(v)
+            else:
+                for w in sub.get(v, ()):
+                    B[w].add(v)
+            stack.pop()
+            return found
+
+        circuit(s)
+    return cycles, truncated
 
 
 class MonoidEngine:
-    """Unified, self-similar, subtraction-free evaluator for any N >= 1."""
+    """Unified, self-similar, subtraction-free evaluator for discrete AND infinite monomial TSVs."""
 
     def __init__(self, scope: str = "local_node", randomizer_contract: str = "UNSPECIFIED") -> None:
         self.scope = scope
@@ -198,7 +277,6 @@ class MonoidEngine:
 
         if str(tags.get("is_phantom", "false")).lower() == "true":
             val = None
-
         self.records.append({"outcome": val, "tags": tags})
         return self
 
@@ -209,7 +287,43 @@ class MonoidEngine:
             eng << line
         if "tier" in eng.meta and scope == "local_node":
             eng.scope = eng.meta["tier"]
+        if "randomizer_contract" in eng.meta and randomizer_contract == "UNSPECIFIED":
+            eng.randomizer_contract = eng.meta["randomizer_contract"]
         return eng
+
+    @property
+    def is_monomial_basis(self) -> bool:
+        return "basis" in self.meta and "monomial" in self.meta["basis"].lower()
+
+    def audit_monomial_basis(self, monomial_axis: str = "v1_monomial") -> Dict[str, Any]:
+        """Exact symbolic proof of zero-voc over uncountably infinite [0,1]^d spaces.
+
+        Each TSV row carries monomial coeff * [scale: 1/prod(e_opp + 1)].
+        Grouping by `v1_monomial` and folding with `+` proves E[P(v1, V2)] == C
+        for ALL v1 in [0,1]^d iff every non-zero exponent tuple sums identically to 0.
+        """
+        sums: Dict[str, Fraction] = self.measure(1, axes=[monomial_axis], collapse=COLLAPSE_SUM)
+        const_val = Fraction(0, 1)
+        non_const: Dict[str, Fraction] = {}
+        for mono, total in sums.items():
+            # Constant tuple looks like "(0,0)" or "(0,0,0)"
+            digits = [d.strip() for d in mono.strip("()").split(",") if d.strip()]
+            if digits and all(d == "0" for d in digits):
+                const_val += total
+            else:
+                non_const[mono] = total
+        zero_voc = all(v == Fraction(0, 1) for v in non_const.values())
+        return {
+            "scope": self.scope,
+            "basis": self.meta.get("basis", "monomial"),
+            "provisional": True,
+            "randomizer_contract": self.randomizer_contract,
+            "zero_voc": zero_voc,
+            "constant_c": const_val,
+            "n_monomial_rows": len(self.records),
+            "n_v1_groups": len(sums),
+            "nonzero_violations": {k: v for k, v in non_const.items() if v != 0},
+        }
 
     def _matching(self, filter_tags: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
         if not filter_tags:
@@ -279,13 +393,11 @@ class MonoidEngine:
         filter_tags: Optional[Dict[str, str]] = None,
         exclude_pools: Optional[Sequence[str]] = None,
     ) -> Dict[str, Any]:
-        """ONE self-similar audit for ANY N >= 1 participants — ZERO subtraction!"""
         ex = set(exclude_pools or ())
         recs = [r for r in self._matching(filter_tags) if r["tags"].get("pool") not in ex]
         by_inter: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
         for idx, r in enumerate(recs):
-            ik = r["tags"].get(interaction_axis, f"__row_{idx}")
-            by_inter[ik].append(r)
+            by_inter[r["tags"].get(interaction_axis, f"__row_{idx}")].append(r)
 
         choice_inters: Dict[str, set] = defaultdict(set)
         has_fog = False
@@ -309,7 +421,6 @@ class MonoidEngine:
         per_choice: Dict[str, Dict[str, Any]] = {}
         own_cells: Dict[str, CommutativeCell] = {}
         cross_mean_all_ok = True
-        cross_pmf_all_ok = True
         common_means: List[Fraction] = []
 
         for ch, iks in sorted(choice_inters.items()):
@@ -326,16 +437,13 @@ class MonoidEngine:
                     by_part[p].add(tot)
 
             part_means = {p: c.mean for p, c in sorted(by_part.items()) if c.mean is not None}
-            part_pmfs = {p: c.pmf for p, c in sorted(by_part.items()) if c.count > 0}
             c_mean_ok = all_equal(part_means.values())
-            c_pmf_ok = all_equal(part_pmfs.values())
             cross_mean_all_ok = cross_mean_all_ok and c_mean_ok
-            cross_pmf_all_ok = cross_pmf_all_ok and c_pmf_ok
             if c_mean_ok and part_means:
                 common_means.append(next(iter(part_means.values())))
             if seat in by_part:
                 own_cells[ch] = by_part[seat]
-            per_choice[ch] = {"participant_means": part_means, "cross_mean_parity": c_mean_ok, "cross_pmf_parity": c_pmf_ok}
+            per_choice[ch] = {"participant_means": part_means, "cross_mean_parity": c_mean_ok}
 
         own_means = {ch: c.mean for ch, c in own_cells.items()}
         own_pmfs = {ch: c.pmf for ch, c in own_cells.items()}
@@ -357,12 +465,10 @@ class MonoidEngine:
         return {
             "scope": self.scope, "seat": seat, "provisional": True,
             "randomizer_contract": self.randomizer_contract,
-            "grade": grade,
-            "warning_dissect_deeper": grade in ("ORBIT_INVARIANT", "MEAN_EQUALIZING_ONLY", "CROSS_PARITY_VARYING_DRIFT"),
-            "has_fog": has_fog, "n_choices": len(choice_inters),
+            "grade": grade, "has_fog": has_fog, "n_choices": len(choice_inters),
             "own_means": own_means, "own_mean_equal": own_mean_eq, "own_pmf_equal": own_pmf_eq,
-            "cross_participant_parity": cross_mean_all_ok, "cross_participant_pmf_parity": cross_pmf_all_ok,
-            "drift_constant": drift_constant, "common_slice_means": common_means, "per_choice": per_choice,
+            "cross_participant_parity": cross_mean_all_ok, "drift_constant": drift_constant,
+            "common_slice_means": common_means, "per_choice": per_choice,
         }
 
     def audit_dominance_cycles(
@@ -372,16 +478,18 @@ class MonoidEngine:
         interaction_axis: str = "interaction",
         filter_tags: Optional[Dict[str, str]] = None,
         exclude_pools: Optional[Sequence[str]] = None,
+        max_cycles: int = 100,
     ) -> Dict[str, Any]:
-        """N-participant dominance graph via pure order `mean_i > mean_j` (ZERO subtraction)."""
+        """Pure-order N-participant dominance + O(V+E) Tarjan SCC + bounded Johnson's."""
         ex = set(exclude_pools or ())
         recs = [r for r in self._matching(filter_tags) if r["outcome"] is not None and r["tags"].get("pool") not in ex]
         by_inter: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
         for idx, r in enumerate(recs):
-            ik = r["tags"].get(interaction_axis, f"__row_{idx}")
-            by_inter[ik].append(r)
+            by_inter[r["tags"].get(interaction_axis, f"__row_{idx}")].append(r)
 
         profile_cells: Dict[Tuple[Tuple[str, str], ...], Dict[str, CommutativeCell]] = defaultdict(lambda: defaultdict(CommutativeCell))
+        directed_macro: Dict[str, set] = {}
+
         for group in by_inter.values():
             inter_part_opt: Dict[str, str] = {}
             inter_part_sum: Dict[str, Fraction] = {}
@@ -390,6 +498,9 @@ class MonoidEngine:
                 if p is not None and o is not None:
                     inter_part_opt[p] = o
                     inter_part_sum[p] = inter_part_sum.get(p, Fraction(0, 1)) + r["outcome"]
+                # Single-row directed positive transfer support (e.g., J_3S_Cycle2B)
+                if "defender" in r["tags"] and p is not None and r["outcome"] > 0 and p != r["tags"]["defender"]:
+                    directed_macro.setdefault(p, set()).add(r["tags"]["defender"])
             if len(inter_part_opt) >= 2:
                 profile = tuple(sorted(inter_part_opt.items()))
                 for p, tot in inter_part_sum.items():
@@ -411,13 +522,33 @@ class MonoidEngine:
                     elif mj > mi:
                         adj.setdefault(oj, set()).add(oi)
 
+        # Fallback to macro directed thinker->defender graph when rows are single-row positive transfers
+        if not adj and directed_macro:
+            adj = directed_macro
+
+        sccs = tarjan_scc(adj) if adj else []
+        nontrivial_sccs = [c for c in sccs if len(c) >= 2]
+        max_scc = max((len(c) for c in nontrivial_sccs), default=0)
         max_out = max((len(v) for v in adj.values()), default=0)
+
         if max_out <= 1 and adj:
             cyc = detect_cycle_floyd({k: next(iter(v)) for k, v in adj.items() if v})
-            cycles, engine = ([cyc] if cyc else []), "floyd_o1"
+            cycles, truncated, engine = ([cyc] if cyc else []), False, "floyd_o1"
+        elif adj:
+            cycles, truncated = bounded_johnson_cycles(adj, max_cycles=max_cycles)
+            engine = "johnson_bounded" if truncated else "johnson_exact"
         else:
-            cycles, engine = enumerate_simple_cycles_dfs(adj), "dfs_complete"
-        return {"adjacency": {k: sorted(v) for k, v in sorted(adj.items())}, "max_out_degree": max_out, "detector_used": engine, "cycles": cycles}
+            cycles, truncated, engine = [], False, "none"
+
+        return {
+            "adjacency": {k: sorted(v) for k, v in sorted(adj.items())},
+            "max_out_degree": max_out,
+            "sccs": nontrivial_sccs,
+            "max_scc_size": max_scc,
+            "detector_used": engine,
+            "cycles": cycles,
+            "cycles_truncated": truncated,
+        }
 
     def audit_pool_petri_net(self, seat: str = "person", branch_axis: str = "party", pool_axis: str = "pool") -> Dict[str, Any]:
         delta: Dict[str, Dict[str, Fraction]] = defaultdict(dict)
@@ -455,7 +586,8 @@ class MonoidEngine:
             cyc = detect_cycle_floyd({k: next(iter(v)) for k, v in adj.items() if v})
             cycles, engine = ([cyc] if cyc else []), "floyd_o1"
         else:
-            cycles, engine = enumerate_simple_cycles_dfs(adj), "dfs_complete"
+            cycles, _ = bounded_johnson_cycles(adj, max_cycles=100)
+            engine = "johnson"
 
         return {"seat": seat, "pool_roles": pool_roles, "edge_flux": edge_flux, "max_out_degree": max_out, "detector_used": engine, "cycles": cycles, "is_perpendicular": len(cycles) > 0}
 
