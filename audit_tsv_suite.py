@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from monoid_v14 import MonoidEngine, all_equal
 
@@ -96,8 +96,26 @@ def _detect_ledger_redundancy(
     return None, 0
 
 
+def _neighborhood_signatures(adj: Dict[str, Set[str]]) -> Dict[str, tuple]:
+    """Exact 2-hop induced-neighborhood isomorphism invariant for directed graphs."""
+    verts = list(adj.keys())
+    in_adj: Dict[str, Set[str]] = {v: set() for v in verts}
+    for u, nbrs in adj.items():
+        for v in nbrs:
+            if v in in_adj:
+                in_adj[v].add(u)
+    sigs = {}
+    for v in verts:
+        out_n = adj[v]
+        in_n = in_adj[v]
+        out_ind = tuple(sorted(sum(1 for y in out_n if y in adj[x]) for x in out_n))
+        in_ind = tuple(sorted(sum(1 for y in in_n if y in adj[x]) for x in in_n))
+        sigs[v] = (len(out_n), len(in_n), out_ind, in_ind)
+    return sigs
+
+
 def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: bool) -> dict:
-    """Measure exact rational Coefficient Height, Syntactic Packing, and Affine Ledger Redundancy."""
+    """Measure exact rational Coefficient Height, Syntactic Packing, Affine Redundancy, and Graph/Marginal data."""
     max_height = 1
     max_mod_depth = 0
     distinct_mods = set()
@@ -105,14 +123,16 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
     unknown_mod = False
 
     rows_by_iid: Dict[str, Dict[str, Fraction]] = {}
-    thinkers_seen = set()
-    pools_seen = set()
+    iid_opt_by_seat: Dict[str, Dict[str, str]] = {}
+    seat_opt_vals: Dict[str, Dict[str, List[Fraction]]] = {}
+    thinkers_seen: Set[str] = set()
+    pools_seen: Set[str] = set()
 
     for raw_line in text.splitlines():
-        line = raw_line.strip()
+        line = raw_line.lstrip("\ufeff").strip()
         if not line or line.startswith("'"):
             continue
-        cols = raw_line.split("\t")
+        cols = raw_line.lstrip("\ufeff").split("\t")
         if not cols:
             continue
         val = _parse_exact_fraction(cols[0])
@@ -152,11 +172,15 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
             iid = tags.get("interaction")
             th = tags.get("thinker")
             pl = tags.get("pool", "")
+            opt = tags.get("option")
             if iid and th:
                 thinkers_seen.add(th)
                 pools_seen.add(pl)
                 rows_by_iid.setdefault(iid, {})
                 rows_by_iid[iid][th] = rows_by_iid[iid].get(th, Fraction(0, 1)) + eff_val
+                if opt is not None:
+                    iid_opt_by_seat.setdefault(iid, {})[th] = opt
+                    seat_opt_vals.setdefault(th, {}).setdefault(opt, []).append(eff_val)
 
     bit_height = max(1, max_height.bit_length())
     packing_cost = 0
@@ -167,11 +191,12 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
     if has_decimal_tokens or has_decimal_mod:
         packing_cost += 1
 
+    sorted_thinkers = sorted(thinkers_seen)
     redundancy_tag: Optional[str] = None
     redundancy_cost = 0
     if not is_monomial_basis:
         redundancy_tag, redundancy_cost = _detect_ledger_redundancy(
-            rows_by_iid, sorted(thinkers_seen), len(pools_seen), unknown_mod
+            rows_by_iid, sorted_thinkers, len(pools_seen), unknown_mod
         )
         packing_cost += redundancy_cost
 
@@ -185,11 +210,61 @@ def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: b
         "redundancy_cost": redundancy_cost,
         "has_decimal_mod": has_decimal_mod,
         "syntactic_cost": bit_height + packing_cost,
+        "n_pools": len(pools_seen),
+        "unknown_mod": unknown_mod,
+        "rows_by_iid": rows_by_iid,
+        "iid_opt_by_seat": iid_opt_by_seat,
+        "seat_opt_vals": seat_opt_vals,
     }
 
 
+def _analyze_structural_asymmetries(
+    prof: dict,
+    thinkers: List[str],
+    zv_seats: List[str],
+    n_parties: int,
+) -> Tuple[Optional[Tuple[Fraction, Fraction]], int]:
+    """Detect non-uniform own-ledger marginals (A*1 = A^T*1 != c*1) and non-vertex-transitive tournaments."""
+    if prof["unknown_mod"] or prof["n_pools"] != 1 or n_parties >= 2:
+        return None, 0
+
+    non_uniform_range: Optional[Tuple[Fraction, Fraction]] = None
+    seat_opt_vals = prof["seat_opt_vals"]
+    for s in zv_seats:
+        opt_map = seat_opt_vals.get(s, {})
+        if len(opt_map) >= 2:
+            means = [sum(vs, Fraction(0, 1)) / len(vs) for vs in opt_map.values() if vs]
+            if len(set(means)) >= 2:
+                non_uniform_range = (min(means), max(means))
+                break
+
+    n_roles = 0
+    if len(thinkers) == 2:
+        t0, t1 = thinkers[0], thinkers[1]
+        opts0 = set(seat_opt_vals.get(t0, {}).keys())
+        opts1 = set(seat_opt_vals.get(t1, {}).keys())
+        if len(opts0) >= 4 and opts0 == opts1:
+            pair_net: Dict[Tuple[str, str], List[Fraction]] = {}
+            for iid, vals in prof["rows_by_iid"].items():
+                if t0 in vals and t1 in vals:
+                    opts_i = prof["iid_opt_by_seat"].get(iid, {})
+                    u, v = opts_i.get(t0), opts_i.get(t1)
+                    if u is not None and v is not None:
+                        pair_net.setdefault((u, v), []).append(vals[t0] - vals[t1])
+            adj: Dict[str, Set[str]] = {v: set() for v in opts0}
+            for (u, v), diffs in pair_net.items():
+                if u in adj and v in adj and u != v and diffs:
+                    if sum(diffs, Fraction(0, 1)) > 0:
+                        adj[u].add(v)
+            if any(adj.values()):
+                sigs = _neighborhood_signatures(adj)
+                n_roles = len(set(sigs.values()))
+
+    return non_uniform_range, n_roles
+
+
 def _audit_file_detailed(path: Path, print_details: bool = True) -> dict:
-    text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8-sig")
     eng = MonoidEngine.from_tsv(text, scope=path.stem)
     prof = _syntactic_profile(text, eng.is_monomial_basis, bool(eng.decimal_tokens))
 
@@ -322,6 +397,12 @@ def _audit_file_detailed(path: Path, print_details: bool = True) -> dict:
         else:
             shape = f"Multi-Degree Cyclic Tournament ({n_opts[0]}x{n_opts[0]}, SCC={scc}, {cyc_lbl} cyc via {dom['detector_used']})"
 
+    non_uniform_range, n_roles = (None, 0)
+    if not exploitable and zv_seats:
+        non_uniform_range, n_roles = _analyze_structural_asymmetries(
+            prof, thinkers, zv_seats, len(parties)
+        )
+
     disguises: List[str] = []
     score = 0
     if not exploitable:
@@ -353,6 +434,13 @@ def _audit_file_detailed(path: Path, print_details: bool = True) -> dict:
         disguises.append("2-STAGE-CHAIN")
         if not exploitable:
             score += 1
+    if non_uniform_range is not None:
+        lo, hi = non_uniform_range
+        disguises.append(f"NON-UNIFORM-MARGINALS({lo}..{hi})")
+        score += 2
+    if n_roles >= 2 and scc >= 4:
+        disguises.append(f"NON-VERTEX-TRANSITIVE(roles={n_roles})")
+        score += 2
     if any(seat_reports[s]["grade"] == "MEAN_EQUALIZING_ONLY" for s in zv_seats):
         disguises.append("UNEQUAL-SPREAD")
     if any(not seat_reports[s]["drift_constant"] for s in zv_seats):
@@ -465,8 +553,8 @@ def main() -> None:
                 print(r["lines"][0])
                 print(r["lines"][1])
 
-    print("\n--- Top 5 Highest Structural Depth ---")
-    for r in sorted(non_traps, key=lambda x: (x["score"], x["elegance"]), reverse=True)[:5]:
+    print("\n--- Top 6 Highest Structural Depth ---")
+    for r in sorted(non_traps, key=lambda x: (x["score"], x["elegance"]), reverse=True)[:6]:
         print(f"  depth={r['score']:2d}  elegance={str(r['elegance']):>5s}  H={r['prof']['max_height']:<4d}  {r['name']}")
 
     print("--- Top 8 Highest Elegance (Essential Depth / [Bit-Height + Packing]) ---")
