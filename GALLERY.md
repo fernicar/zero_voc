@@ -21,11 +21,11 @@
 | **`L`** | `L_CoupledArenas`, `L_HubBulletproof`, `L_Hub` | `L3(7) S-Gem(7/2)` (`H=2..3, P=0`) | Beans / Card | **Medium-High** | **8.6 / 10** | Heterogeneous subgame branching (`3/4/6` coupled, `3/6/9` hub) |
 | **`K`** | `K_AlchemyChain`, `K_ChainAmbush`, `K_Chain` | `L3(8) S-Gem(8)` (`H=1, P=0`) | Beans / Card | **Medium-High** | **8.3 / 10** | 2-stage sequential/factored chains (`BULLETPROOF-ORBIT`) |
 | **`O`** | `O_Fusion` | `L3(6) B-Clean(3/2)` (`H=5, P=1`) | Card + Tokens | **High** | **7.4 / 10** | Asymmetric 6×5 `d6` subset-fusion betting (`5:1`, `2:1`, `1:5`) |
-| **`F`** | `F_CrippledRPS`, `F_PhantomCoin` | `L1(3) B-Clean(3/2)` (`H=1, P=1`) | **Beans & Bottlecaps** | **High** | **7.2 / 10** | Breaks square-matrix & no-decoy assumptions |
+| **`F`** | `F_CrippledRPS`, `F_PhantomCoin` | `L1(3) B-Clean(3/2)` (`H=1, P=1`) | **Beans & Bottlecaps** | **Very High** | **8.2 / 10** | Support indifference ("self-crippling/spam") & measure-zero pruning ("coin edge") |
 | **`T`** | `T_Diff/Sum/MorphRPSDC`, `T_RepairM`, `T_SharedM` | 3 `L1(3)` + 2 `TRAP` | Calculator / Code | **Low** | **7.0 / 10** | Algebraic composition probes & adversarial fraud traps |
-| **`G`** | `G_DiceGuess`, `G_DiceRace` | `L2(5) B-Clean(5/3)` (`H=2..4, P=1`) | **Beans & Bottlecaps** | **High** | **6.8 / 10** | Asymmetric-payout casino odds (`+2/-1`, `+4/-2`) |
+| **`G`** | `G_DiceGuess`, `G_DiceRace` | `L2(5) B-Clean(5/3)` (`H=2..4, P=1`) | **Beans & Bottlecaps** | **High** | **8.0 / 10** | Cardinal consequences (`+2/-1`, `+4/-2`) & Score/HP/Resource boundary taxonomy |
 | **`P`** | `P_DynamicDiagonal` | `L3(6) C-Packed(3/4)` (`H=114, P=1`) | Calculator / Code | **Low-Medium** | **6.6 / 10** | Exact column-compensation theorem (`c_j`), high rational height |
-| **`E`** | `E_RPS_ZeroSum`, `E_RPSLS` | `L3(6) S-Gem(3)` (`H=1, P=1`) | **Beans & Bottlecaps** | **Low-Medium** | **6.5 / 10** | Classical zero-sum cyclic tournament bridge |
+| **`E`** | `E_RPS_ZeroSum`, `E_RPSLS` | `L3(6) S-Gem(3)` (`H=1, P=1`) | **Beans & Bottlecaps** | **High (Reframed)** | **8.0 / 10** | Irreducible ternary closure ($\mathbb{Z}_3$ / "Gluon" non-transitivity) |
 | **`C`** | `C_Oneself` | `L1(2) A-Elegant(2)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **7.5 / 10** | Phantom-opponent fallacy (`|A_opp|=0`) & superstition bias |
 | **`KL`** | `KL_ThreeParties` | `L2(4) B-Clean(4/3)` (`H=4, P=0`) | Card + Tokens | **High** | **6.5 / 10** | Cosmetic-pool bridge into `N_ThreeParties` |
 | **`M`** | `M_SithVsJedi`, `M_ClippedRPS`, `M_ImplicitCoin`, `M_WaitingLine` | `M_Sith`: `L1(3) B(3/2)`; mods: `C-Packed` | **Beans & Bottlecaps** | **High** (`Sith`) / **Low** (`mods`) | **6.0 / 10** | `M_SithVsJedi` (`7.8/10`) shines; affine `mod` wrappers (`4.5/10`) are tedium |
@@ -61,19 +61,19 @@
 - **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
 - **Pros / Cons:** Essential 4-node bipartite best-response cycle anchor; penalized (`Pack=1`) solely for classical `u2 = -u1` ledger duplication.
 
-### Group `E` — `E_RPS_ZeroSum.tsv`, `E_RPSLS.tsv` (**AI Score: `6.5 / 10`**)
+### Group `E` — `E_RPS_ZeroSum.tsv`, `E_RPSLS.tsv` (**AI Score: `8.0 / 10`** — *Reframed*)
 - **Verified:** `E_RPS_ZeroSum`: `L1(2) B(1)`; `E_RPSLS`: `L3(6) S-Gem(3)` (`H=1, P=1 [ZERO-SUM-DUAL]`).
 - **Inferred Protocol:** Simultaneous 3- or 5-gesture hand reveal; winner collects `1` from loser.
 - **Mnemonic & Medium:** **Low-Medium** ("Paper covers Rock" and several Lizard/Spock edges feel arbitrary) / **Beans & Bottlecaps**.
 - **Pros / Cons:** Classic odd cyclic tournament bridge (12 cycles in `E_RPSLS` at 1-bit height); both are vertex-transitive circulants with `[ZERO-SUM-DUAL]` redundancy.
 
-### Group `F` — `F_CrippledRPS.tsv`, `F_PhantomCoin.tsv` (**AI Score: `7.2 / 10`**)
+### Group `F` — `F_CrippledRPS.tsv`, `F_PhantomCoin.tsv` (**AI Score: `8.2 / 10`** — *Reframed*)
 - **Verified:** Both `L1(3) B-Clean(3/2) | H=1, P=1 | BULLETPROOF-ORBIT`.
 - **Inferred Protocol:** `F_CrippledRPS`: standard RPS where opponent is forbidden 1 gesture (`3×2`); `F_PhantomCoin`: Matching Pennies with a zero-weight decoy option (`[FOG-OR-PHANTOM]`).
 - **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
 - **Pros / Cons:** Immediately breaks the "symmetry requires square matrices" reflex (`One-Sided: person` in `F_CrippledRPS`) and introduces phantom/decoy traps; still uses constant-sum dual ledgers (`Pack=1`).
 
-### Group `G` — `G_DiceGuess.tsv`, `G_DiceRace.tsv` (**AI Score: `6.8 / 10`**)
+### Group `G` — `G_DiceGuess.tsv`, `G_DiceRace.tsv` (**AI Score: `8.0 / 10`** — *Reframed*)
 - **Verified:** `L2(5) B-Clean(5/3)` (`H=2, P=1`) and `B-Clean(5/4)` (`H=4, P=1`), `Bipartite Matching (3x3, SCC=6, 5 cyc)`.
 - **Inferred Protocol:** Call 1 of 3 equally likely die buckets; hit pays `+2` (or `+4`), miss pays `-1` (or `-2`).
 - **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
@@ -173,6 +173,9 @@
 - **Group `B` (`B_CoinFlip.tsv`) — De-Adversarializing Stationary Stochasticity:** Expanding to `|A| = 2` against passive `Nature / RNG` introduces uncertainty without an adversary. Graduating from Group `B` means dropping Hyperactive Agency Detection (no throwing the gamepad at the TV) and recognizing functional boredom on a fair coin as a valid stopping certificate. *(Boundary note: absence of an opponent yields `VoC = 0` only jointly with outcome-law symmetry across actions.)*
 - **Group `C` (`C_Oneself.tsv`) — The Phantom-Opponent Fallacy & Superstition Bias:** Rhetorically framing a 1-seat problem as a contest against `past-self` (`|A_opp| = 0`, zero ledger, zero strategic response) installs a phantom scoreboard that triggers superstitious score-keeping (Skinner 1948). Under time-translation, every `present-self` becomes tomorrow's `past-self`, making adversarial victory over oneself logically self-contradictory. *(Boundary note: comparing `metric(t)` vs. `metric(t-1)` in a `VoC > 0` skill task is a non-adversarial 1-player progress sensor, never a phantom opponent.)*
 - **Group `D` (`D_CoinOpponent.tsv`) — Soccer-Toss Fairness, Cosmetic Isomorphism & Vital-to-Epistemic Bridge:** Even an asymmetric pre-match soccer coin toss (`|A_1| = 2` calls vs. `|A_2| = 0` complement) converges to `VoC = 0`; players arrive intuitively (playing by ear / boredom) while analysts prove the 4-node cycle formally. Recognizing label-preserving cosmetic reskins (e.g., `D_CoinOpponent` $\cong$ `M_SithVsJedi`’s saber core) bridges both paths into an explicit **Epistemic Halt**.
+- **Group `E` (`E_RPS_ZeroSum.tsv`, `E_RPSLS.tsv`) — Irreducible Ternary Closure (The "Gluon" of Non-Transitivity):** Whereas Groups `B`–`D` obey binary/involutive conservation (`LHS = RHS`, Newtonian action–reaction, $\mathbb{Z}_2$), $n = 3$ is the minimal cardinality supporting a symmetric intransitive cycle ($A \succ B \succ C \succ A$, $\mathbb{Z}_3$) that cannot be compressed into any binary hierarchy or scalar ranking—mirroring `SU(3)` ternary color confinement / gluon cycling rather than bipolar `U(1)` cancellation.
+- **Group `F` (`F_CrippledRPS.tsv`, `F_PhantomCoin.tsv`) — Mixed-Strategy Support Indifference & Measure-Zero Pruning:** Against a uniform equalizing opponent, every pure strategy ("spamming one move"), restricted subset ("self-crippling"), and mixed strategy yields the identical outcome law—teaching the Best-Response Indifference Principle without textbook jargon. In parallel, `F_PhantomCoin` formalizes **measure-zero support pruning** (the "coin-edge sanity skip": ignoring weight-0 phantom states while keeping the certificate open-world defeasible against genuine positive-weight Black Swans).
+- **Group `G` (`G_DiceGuess.tsv`, `G_DiceRace.tsv`) — Cardinal Consequence Spaces & Boundary Taxonomy (Score vs. HP vs. Resource):** Transitions from ordinal `W/T/L` (`±1`) to cardinal asymmetric magnitudes (`+2/-1`, `+4/-2`), proving that stronger positive forces still yield zero leverage under probability-weighted conservation (`VoC = 0`). Simultaneously opens the fundamental boundary taxonomy that resists naive scalar-utility collapse: **Scores** (upper-absorbing barrier $+K$), **HP** (lower-absorbing attrition barrier $0$), and **Resources** (non-terminal Petri-net state tokens)—requiring explicit verification before treating them as interchangeable.
 - **Group `N` (`N_ThreeParties.tsv`) — Trophic Decomposer Cycles:** Just as carnivores cannot directly metabolize primary producers until decomposers and scavengers close the ecological nutrient loop, `N_ThreeParties` enforces unit-safe conservation across incompatible resource pools (`reload -> faith -> stamina -> reload`, exact flux `4, 4, 4`).
 
 ### 4. The Refusal Corollary (Bounded Inquiry Precedes Epistemic Halt)
