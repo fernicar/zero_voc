@@ -1,4 +1,4 @@
-"""Unified Shape, Disguise, & Didactic Obfuscation Grader for ./tsv/*.tsv (v14.3)."""
+"""Unified Shape, Family, & Didactic Obfuscation Grader for ./tsv/*.tsv (v14.4)."""
 
 from __future__ import annotations
 
@@ -27,12 +27,11 @@ def audit_file(path: Path) -> Tuple[int, str]:
     text = path.read_text(encoding="utf-8")
     eng = MonoidEngine.from_tsv(text, scope=path.stem)
 
-    # Infinite-option continuous Monomial-Basis TSV
     if eng.is_monomial_basis:
         mres = eng.audit_monomial_basis()
         verdict = "ZERO-VOC (Infinite Continuous)" if mres["zero_voc"] else "EXPLOITABLE (Non-Zero-VoC)"
         shape = f"Continuous Polynomial {mres['basis']} ({mres['n_monomial_rows']} monomials, C={mres['constant_c']})"
-        disguises = ["INFINITE-ACTION-SPACE", "EXACT-SYMBOLIC-INTEGRAL"]
+        disguises = ["FAMILY:BULLETPROOF-CONTINUOUS", "INFINITE-ACTION-SPACE", "EXACT-SYMBOLIC-INTEGRAL"]
         score = (6 + (3 if mres["n_monomial_rows"] >= 10 else 1)) if mres["zero_voc"] else 0
         tier = _obfuscation_tier(score, not mres["zero_voc"])
         print(f"{path.name:<28s} | {tier:<18s} | {verdict:<30s} | {shape}")
@@ -41,6 +40,12 @@ def audit_file(path: Path) -> Tuple[int, str]:
 
     thinkers = eng.distinct_values("thinker")
     parties = eng.distinct_values("party")
+    sub_mechanics = eng.distinct_values("sub_mechanic")
+    has_2stage = bool(
+        (eng.distinct_values("stage1") and eng.distinct_values("stage2"))
+        or (eng.distinct_values("r1_choice") and eng.distinct_values("r2_guess"))
+    )
+
     petri = None
     exclude_pools: List[str] = []
     if len(parties) >= 2 and "person" in thinkers:
@@ -52,12 +57,22 @@ def audit_file(path: Path) -> Tuple[int, str]:
         seat_reports: Dict[str, dict] = {}
         for s in thinkers:
             sub_reps = [eng.audit_seat(s, filter_tags={"party": p}, exclude_pools=exclude_pools) for p in parties]
+            all_orb = all(r["grade"] == "ORBIT_INVARIANT" for r in sub_reps)
             all_cp = all(r["cross_participant_parity"] for r in sub_reps)
             all_dc = all(r["drift_constant"] for r in sub_reps)
-            grade = "CROSS_PARITY_VARYING_DRIFT" if (all_cp and not all_dc) else ("MEAN_EQUALIZING_ONLY" if all_cp else "NON_EQUALIZING")
+            if all_orb:
+                grade = "ORBIT_INVARIANT"
+            elif all_cp and not all_dc:
+                grade = "CROSS_PARITY_VARYING_DRIFT"
+            elif all_cp:
+                grade = "MEAN_EQUALIZING_ONLY"
+            else:
+                grade = "NON_EQUALIZING"
             seat_reports[s] = {
-                "grade": grade, "n_choices": sum(r["n_choices"] for r in sub_reps),
-                "cross_participant_parity": all_cp, "drift_constant": all_dc,
+                "grade": grade,
+                "n_choices": sum(r["n_choices"] for r in sub_reps),
+                "cross_participant_parity": all_cp,
+                "drift_constant": all_dc,
                 "has_fog": any(r["has_fog"] for r in sub_reps),
             }
     else:
@@ -65,7 +80,10 @@ def audit_file(path: Path) -> Tuple[int, str]:
 
     dom = eng.audit_dominance_cycles(exclude_pools=exclude_pools, max_cycles=100)
 
-    zv_seats = [s for s, r in seat_reports.items() if r["grade"] in ("ORBIT_INVARIANT", "MEAN_EQUALIZING_ONLY", "CROSS_PARITY_VARYING_DRIFT")]
+    zv_seats = [
+        s for s, r in seat_reports.items()
+        if r["grade"] in ("ORBIT_INVARIANT", "MEAN_EQUALIZING_ONLY", "CROSS_PARITY_VARYING_DRIFT")
+    ]
     degen_seats = [s for s, r in seat_reports.items() if r["grade"] == "DEGENERATE"]
     fraud_seats = [s for s, r in seat_reports.items() if r["grade"] == "OWN_LEDGER_EQUALIZING_ONLY"]
 
@@ -80,11 +98,16 @@ def audit_file(path: Path) -> Tuple[int, str]:
         verdict = "EXPLOITABLE (Non-Zero-VoC)"
         exploitable = True
 
+    all_zv_orbit = bool(zv_seats) and all(seat_reports[s]["grade"] == "ORBIT_INVARIANT" for s in zv_seats)
+
     n_cyc = len(dom["cycles"])
     cyc_lbl = f"{n_cyc}+" if dom["cycles_truncated"] else str(n_cyc)
     scc = dom["max_scc_size"]
     n_opts = [seat_reports[s]["n_choices"] for s in thinkers if s in seat_reports]
     max_opt = max(n_opts, default=0)
+
+    is_const_law_product = False
+    is_mechanic_hub = False
 
     if exploitable:
         shape = "Broken Symmetry / Exploitable Payoffs"
@@ -95,7 +118,14 @@ def audit_file(path: Path) -> Tuple[int, str]:
     elif len(thinkers) == 1:
         shape = f"Symmetric Fair Lottery ({n_opts[0]} choices)"
     elif n_cyc == 0:
-        shape = f"Zero-Dominance / Hub ({'x'.join(map(str, n_opts))})"
+        if sub_mechanics:
+            is_mechanic_hub = True
+            shape = f"Multi-Mechanic Hub ({len(sub_mechanics)} spokes, {max_opt} leaves)"
+        elif len(zv_seats) == len(seat_reports) and all_zv_orbit:
+            is_const_law_product = True
+            shape = f"Constant-Law Product ({'x'.join(map(str, n_opts))})"
+        else:
+            shape = f"Zero-Dominance / Hub ({'x'.join(map(str, n_opts))})"
     elif len(set(n_opts)) > 1:
         shape = f"Asymmetric Equalizing ({'x'.join(map(str, n_opts))}, SCC={scc}, {cyc_lbl} cyc via {dom['detector_used']})"
     else:
@@ -127,16 +157,23 @@ def audit_file(path: Path) -> Tuple[int, str]:
 
     if fraud_seats:
         disguises.append("SUM-LENS-FRAUD")
-    if zv_seats and all(seat_reports[s]["grade"] == "ORBIT_INVARIANT" for s in zv_seats):
-        disguises.append("ZERO-CAVEAT-ORBIT")
-        if scc >= 5:
-            score += 2
+    if zv_seats:
+        if all_zv_orbit:
+            disguises.append("FAMILY:BULLETPROOF-ORBIT")
+            if scc >= 5 or is_const_law_product or is_mechanic_hub:
+                score += 2
+        else:
+            disguises.append("FAMILY:EQUAL-AVERAGE")
+    if is_const_law_product:
+        disguises.append("CONSTANT-JOINT-LAW")
+    if has_2stage:
+        disguises.append("2-STAGE-CHAIN")
+        if not exploitable:
+            score += 1
     if any(seat_reports[s]["grade"] == "MEAN_EQUALIZING_ONLY" for s in zv_seats):
         disguises.append("UNEQUAL-SPREAD")
-        score += 2
     if any(not seat_reports[s]["drift_constant"] for s in zv_seats):
         disguises.append("VARYING-MUTUAL-DRIFT")
-        score += 2
     root_means = [c.mean for c in eng.measure(1, axes=["thinker"]).values() if c.mean is not None]
     if zv_seats and root_means and all_equal(root_means) and root_means[0] != Fraction(0, 1):
         disguises.append(f"SHARED-OFFSET({root_means[0]})")
@@ -164,12 +201,12 @@ def audit_file(path: Path) -> Tuple[int, str]:
 def main() -> None:
     tsv_dir = Path("tsv")
     files = sorted(tsv_dir.glob("*.tsv"))
-    print(f"=== zero_voc v14.3 Shape, Disguise & Didactic Obfuscation Grader ({len(files)} files) ===\n")
+    print(f"=== zero_voc v14.4 Shape, Family & Didactic Obfuscation Grader ({len(files)} files) ===\n")
     scored = [audit_file(f) for f in files]
     print("\n--- Top 5 Highest Didactic Obfuscation ---")
     for sc, nm in sorted(scored, reverse=True)[:5]:
         print(f"  score={sc:2d}  {nm}")
-    print("--- Lowest Non-Trap Exercises (Candidates to Upgrade/Replace) ---")
+    print("--- Lowest Non-Trap Exercises (L0/L1 Anchors & Upgrade Candidates) ---")
     for sc, nm in sorted((s, n) for s, n in scored if s > 0)[:6]:
         print(f"  score={sc:2d}  {nm}")
 
