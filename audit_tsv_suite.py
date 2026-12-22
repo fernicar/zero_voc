@@ -1,10 +1,10 @@
-"""Unified Shape, Family, & Didactic Obfuscation Grader for ./tsv/*.tsv (v14.4)."""
+"""Unified Shape, Family, Structural Depth, & Elegance Grader for ./tsv/*.tsv (v14.4)."""
 
 from __future__ import annotations
 
 from fractions import Fraction
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from monoid_v14 import MonoidEngine, all_equal
 
@@ -23,20 +23,113 @@ def _obfuscation_tier(score: int, exploitable: bool) -> str:
     return f"L4-Boss({score})"
 
 
-def audit_file(path: Path) -> Tuple[int, str]:
+def _elegance_tier(elegance: Fraction, exploitable: bool) -> str:
+    if exploitable:
+        return "TRAP"
+    if elegance == 0:
+        return "0-Trivial(0)"
+    if elegance >= 3:
+        return f"S-Gem({elegance})"
+    if elegance >= 2:
+        return f"A-Elegant({elegance})"
+    if elegance >= 1:
+        return f"B-Clean({elegance})"
+    return f"C-Packed({elegance})"
+
+
+def _parse_exact_fraction(tok: str) -> Optional[Fraction]:
+    s = tok.strip()
+    if not s:
+        return None
+    try:
+        return Fraction(s)
+    except ValueError:
+        return None
+
+
+def _syntactic_profile(text: str, is_monomial_basis: bool, has_decimal_tokens: bool) -> dict:
+    """Measure exact rational Coefficient Height (bit-complexity) & Syntactic Packing cost."""
+    max_height = 1
+    max_mod_depth = 0
+    distinct_mods = set()
+    has_decimal_mod = False
+
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("'"):
+            continue
+        cols = raw_line.split("\t")
+        if not cols:
+            continue
+        val = _parse_exact_fraction(cols[0])
+        if val is not None:
+            max_height = max(max_height, abs(val.numerator), val.denominator)
+        if len(cols) >= 2 and cols[1].strip():
+            mod_str = cols[1].strip()
+            if not is_monomial_basis:
+                distinct_mods.add(mod_str)
+                inner = mod_str[1:-1] if (mod_str.startswith("[") and mod_str.endswith("]")) else mod_str
+                ops = [p.strip() for p in inner.split(",") if p.strip()]
+                max_mod_depth = max(max_mod_depth, len(ops))
+                for op in ops:
+                    if ":" in op:
+                        _, arg = op.split(":", 1)
+                        arg = arg.strip()
+                        if "." in arg:
+                            has_decimal_mod = True
+                        for sub in arg.replace("..", " ").split():
+                            f = _parse_exact_fraction(sub)
+                            if f is not None:
+                                max_height = max(max_height, abs(f.numerator), f.denominator)
+
+    bit_height = max(1, max_height.bit_length())
+    packing_cost = 0
+    if not is_monomial_basis:
+        packing_cost += max_mod_depth
+        if len(distinct_mods) >= 2:
+            packing_cost += 1
+    if has_decimal_tokens or has_decimal_mod:
+        packing_cost += 1
+
+    return {
+        "max_height": max_height,
+        "bit_height": bit_height,
+        "max_mod_depth": max_mod_depth,
+        "distinct_mods": len(distinct_mods),
+        "packing_cost": packing_cost,
+        "has_decimal_mod": has_decimal_mod,
+        "syntactic_cost": bit_height + packing_cost,
+    }
+
+
+def _audit_file_detailed(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
     eng = MonoidEngine.from_tsv(text, scope=path.stem)
+    prof = _syntactic_profile(text, eng.is_monomial_basis, bool(eng.decimal_tokens))
 
     if eng.is_monomial_basis:
         mres = eng.audit_monomial_basis()
+        exploitable = not mres["zero_voc"]
         verdict = "ZERO-VOC (Infinite Continuous)" if mres["zero_voc"] else "EXPLOITABLE (Non-Zero-VoC)"
         shape = f"Continuous Polynomial {mres['basis']} ({mres['n_monomial_rows']} monomials, C={mres['constant_c']})"
         disguises = ["FAMILY:BULLETPROOF-CONTINUOUS", "INFINITE-ACTION-SPACE", "EXACT-SYMBOLIC-INTEGRAL"]
         score = (6 + (3 if mres["n_monomial_rows"] >= 10 else 1)) if mres["zero_voc"] else 0
-        tier = _obfuscation_tier(score, not mres["zero_voc"])
-        print(f"{path.name:<28s} | {tier:<18s} | {verdict:<30s} | {shape}")
-        print(f"{'':28s} | Disguises: " + " ".join(f"[{d}]" for d in disguises))
-        return score, path.name
+        elegance = Fraction(0, 1) if exploitable else Fraction(score, prof["syntactic_cost"])
+        tier = _obfuscation_tier(score, exploitable)
+        etier = _elegance_tier(elegance, exploitable)
+        print(f"{path.name:<28s} | {tier:<18s} | {etier:<16s} | {verdict:<30s} | {shape}")
+        print(
+            f"{'':28s} | Disguises: "
+            + " ".join(f"[{d}]" for d in disguises)
+            + f" | Height={prof['max_height']} ({prof['bit_height']}b), Pack={prof['packing_cost']}"
+        )
+        return {
+            "name": path.name,
+            "score": score,
+            "elegance": elegance,
+            "exploitable": exploitable,
+            "prof": prof,
+        }
 
     thinkers = eng.distinct_values("thinker")
     parties = eng.distinct_values("party")
@@ -188,27 +281,71 @@ def audit_file(path: Path) -> Tuple[int, str]:
     if eng.distinct_values("coset"):
         disguises.append("HIDDEN-3WAY-COSETS")
         score += 2
-    if eng.decimal_tokens:
+    if prof["distinct_mods"] >= 2:
+        disguises.append(f"MBA-PACKING({prof['distinct_mods']}x{prof['max_mod_depth']})")
+    elif prof["max_mod_depth"] >= 1:
+        disguises.append(f"AFFINE-MOD-WRAP(ops={prof['max_mod_depth']})")
+    if prof["bit_height"] >= 5:
+        disguises.append(f"HIGH-HEIGHT(H={prof['max_height']},{prof['bit_height']}b)")
+    if eng.decimal_tokens or prof["has_decimal_mod"]:
         disguises.append("DECIMAL-PRECISION-RISK")
 
+    elegance = Fraction(0, 1) if exploitable else Fraction(score, prof["syntactic_cost"])
     tier = _obfuscation_tier(score, exploitable)
+    etier = _elegance_tier(elegance, exploitable)
     tag_str = " ".join(f"[{d}]" for d in disguises) if disguises else "[NONE]"
-    print(f"{path.name:<28s} | {tier:<18s} | {verdict:<30s} | {shape}")
-    print(f"{'':28s} | Disguises: {tag_str}")
-    return score, path.name
+    print(f"{path.name:<28s} | {tier:<18s} | {etier:<16s} | {verdict:<30s} | {shape}")
+    print(
+        f"{'':28s} | Disguises: {tag_str} | "
+        f"Height={prof['max_height']} ({prof['bit_height']}b), Pack={prof['packing_cost']}"
+    )
+    return {
+        "name": path.name,
+        "score": score,
+        "elegance": elegance,
+        "exploitable": exploitable,
+        "prof": prof,
+    }
+
+
+def audit_file(path: Path) -> Tuple[int, str]:
+    res = _audit_file_detailed(path)
+    return res["score"], res["name"]
 
 
 def main() -> None:
     tsv_dir = Path("tsv")
     files = sorted(tsv_dir.glob("*.tsv"))
-    print(f"=== zero_voc v14.4 Shape, Family & Didactic Obfuscation Grader ({len(files)} files) ===\n")
-    scored = [audit_file(f) for f in files]
-    print("\n--- Top 5 Highest Didactic Obfuscation ---")
-    for sc, nm in sorted(scored, reverse=True)[:5]:
-        print(f"  score={sc:2d}  {nm}")
+    print(f"=== zero_voc v14.4 Shape, Family, Structural Depth & Elegance Grader ({len(files)} files) ===\n")
+    results = [_audit_file_detailed(f) for f in files]
+
+    non_traps = [r for r in results if not r["exploitable"]]
+
+    print("\n--- Top 5 Highest Structural Depth ---")
+    for r in sorted(non_traps, key=lambda x: (x["score"], x["elegance"]), reverse=True)[:5]:
+        print(f"  depth={r['score']:2d}  elegance={str(r['elegance']):>5s}  H={r['prof']['max_height']:<4d}  {r['name']}")
+
+    print("--- Top 8 Highest Elegance (Essential Depth / [Bit-Height + Packing]) ---")
+    for r in sorted(non_traps, key=lambda x: (x["elegance"], x["score"]), reverse=True)[:8]:
+        print(
+            f"  elegance={str(r['elegance']):>5s}  depth={r['score']:2d}  "
+            f"bits={r['prof']['bit_height']}  pack={r['prof']['packing_cost']}  {r['name']}"
+        )
+
+    packed = [r for r in non_traps if r["score"] > 0 and r["elegance"] < 1]
+    print("--- Syntactically Packed / High-Height Candidates (Elegance < 1, Non-Trap) ---")
+    if packed:
+        for r in sorted(packed, key=lambda x: (x["elegance"], -x["score"])):
+            print(
+                f"  elegance={str(r['elegance']):>5s}  depth={r['score']:2d}  "
+                f"H={r['prof']['max_height']:<4d} ({r['prof']['bit_height']}b)  pack={r['prof']['packing_cost']}  {r['name']}"
+            )
+    else:
+        print("  (none)")
+
     print("--- Lowest Non-Trap Exercises (L0/L1 Anchors & Upgrade Candidates) ---")
-    for sc, nm in sorted((s, n) for s, n in scored if s > 0)[:6]:
-        print(f"  score={sc:2d}  {nm}")
+    for r in sorted((x for x in non_traps if x["score"] > 0), key=lambda x: (x["score"], x["elegance"]))[:6]:
+        print(f"  depth={r['score']:2d}  elegance={str(r['elegance']):>5s}  {r['name']}")
 
 
 if __name__ == "__main__":
