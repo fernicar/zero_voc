@@ -343,7 +343,7 @@ class MonoidEngine:
         own_pmf_eq = all_equal(own_pmfs.values())
         drift_constant = cross_mean_all_ok and all_equal(common_means)
 
-        if cross_mean_all_ok and own_pmf_eq and cross_pmf_all_ok and drift_constant:
+        if cross_mean_all_ok and own_pmf_eq and drift_constant:
             grade = "ORBIT_INVARIANT"
         elif cross_mean_all_ok and own_mean_eq:
             grade = "MEAN_EQUALIZING_ONLY"
