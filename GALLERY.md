@@ -26,36 +26,36 @@
 | **`G`** | `G_DiceGuess`, `G_DiceRace` | `L2(5) B-Clean(5/3)` (`H=2..4, P=1`) | **Beans & Bottlecaps** | **High** | **6.8 / 10** | Asymmetric-payout casino odds (`+2/-1`, `+4/-2`) |
 | **`P`** | `P_DynamicDiagonal` | `L3(6) C-Packed(3/4)` (`H=114, P=1`) | Calculator / Code | **Low-Medium** | **6.6 / 10** | Exact column-compensation theorem (`c_j`), high rational height |
 | **`E`** | `E_RPS_ZeroSum`, `E_RPSLS` | `L3(6) S-Gem(3)` (`H=1, P=1`) | **Beans & Bottlecaps** | **Low-Medium** | **6.5 / 10** | Classical zero-sum cyclic tournament bridge |
-| **`C`** | `C_Oneself` | `L1(2) A-Elegant(2)` (`H=1, P=0`) | **Beans & Bottlecaps** | **Medium-High** | **6.5 / 10** | Time-duality / phantom-opponent coin flip |
+| **`C`** | `C_Oneself` | `L1(2) A-Elegant(2)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **7.5 / 10** | Phantom-opponent fallacy (`|A_opp|=0`) & superstition bias |
 | **`KL`** | `KL_ThreeParties` | `L2(4) B-Clean(4/3)` (`H=4, P=0`) | Card + Tokens | **High** | **6.5 / 10** | Cosmetic-pool bridge into `N_ThreeParties` |
 | **`M`** | `M_SithVsJedi`, `M_ClippedRPS`, `M_ImplicitCoin`, `M_WaitingLine` | `M_Sith`: `L1(3) B(3/2)`; mods: `C-Packed` | **Beans & Bottlecaps** | **High** (`Sith`) / **Low** (`mods`) | **6.0 / 10** | `M_SithVsJedi` (`7.8/10`) shines; affine `mod` wrappers (`4.5/10`) are tedium |
-| **`B`** | `B_CoinFlip` | `L0(1) B-Clean(1)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **5.5 / 10** | Minimal 1-seat fair-lottery baseline |
-| **`D`** | `D_CoinOpponent` | `L0(1) C-Packed(1/2)` (`H=1, P=1`) | **Beans & Bottlecaps** | **High** | **5.0 / 10** | Minimal 2-seat Matching Pennies 4-cycle bridge (`ZERO-SUM-DUAL`) |
-| **`A`** | `A_HardCandy` | `L0(0) 0-Trivial(0)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **4.5 / 10** | Degenerate 1-action axiom anchor (`|A| = 1`) |
+| **`B`** | `B_CoinFlip` | `L0(1) B-Clean(1)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **7.0 / 10** | De-adversarializing stationary randomness & Vital Halt |
+| **`D`** | `D_CoinOpponent` | `L0(1) C-Packed(1/2)` (`H=1, P=1`) | **Beans & Bottlecaps** | **High** | **7.2 / 10** | Soccer-toss fairness, cosmetic isomorphism & Vital→Epistemic bridge |
+| **`A`** | `A_HardCandy` | `L0(0) 0-Trivial(0)` (`H=1, P=0`) | **Beans & Bottlecaps** | **High** | **7.0 / 10** | Frame-Problem compression & Object Permanence axiom |
 
 ---
 
 ## Group-by-Group Qualitative Critique
 
-### Group `A` — `A_HardCandy.tsv` (**AI Score: `4.5 / 10`**)
+### Group `A` — `A_HardCandy.tsv` (**AI Score: `7.0 / 10`** — *Reframed*)
 - **Verified:** `L0(0) | 0-Trivial(0) | H=1, P=0 | Trivial Constant (1-Action)`.
 - **Inferred Protocol:** Reach into a bag of identical candies; take `1`.
 - **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
 - **Pros / Cons:** Cleanest boundary axiom proving `|A| = 1` gives `VoC = 0` trivially; zero deception by design.
 
-### Group `B` — `B_CoinFlip.tsv` (**AI Score: `5.5 / 10`**)
+### Group `B` — `B_CoinFlip.tsv` (**AI Score: `7.0 / 10`** — *Reframed*)
 - **Verified:** `L0(1) | B-Clean(1) | H=1, P=0 | BULLETPROOF-ORBIT`.
 - **Inferred Protocol:** Call `Heads` or `Tails`; flip 1 fair coin against `RNG`.
 - **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
 - **Pros / Cons:** Canonical 1-bit `BULLETPROOF-ORBIT` baseline; completely transparent (zero bait to calculate).
 
-### Group `C` — `C_Oneself.tsv` (**AI Score: `6.5 / 10`**)
+### Group `C` — `C_Oneself.tsv` (**AI Score: `7.5 / 10`** — *Reframed*)
 - **Verified:** `L1(2) | A-Elegant(2) | H=1, P=0 | BULLETPROOF-ORBIT [FOG-OR-PHANTOM]`.
 - **Inferred Protocol:** Single player commits against an absent/time-delayed self via a fair coin.
 - **Mnemonic & Medium:** **Medium-High** / **Beans & Bottlecaps**.
 - **Pros / Cons:** Clever conceptual framing for partial observability at 1-bit height; can be strengthened mnemonically with a concrete "sealed envelope vs. memory reset" story.
 
-### Group `D` — `D_CoinOpponent.tsv` (**AI Score: `5.0 / 10`**)
+### Group `D` — `D_CoinOpponent.tsv` (**AI Score: `7.2 / 10`** — *Reframed*)
 - **Verified:** `L0(1) | C-Packed(1/2) | H=1, P=1 | Paired Cycle (2x2, 4-cyc) [ZERO-SUM-DUAL]`.
 - **Inferred Protocol:** Two players simultaneously reveal `Heads`/`Tails`; matcher takes `1` from mismatcher (Matching Pennies).
 - **Mnemonic & Medium:** **High** / **Beans & Bottlecaps**.
@@ -153,3 +153,31 @@
 - **Inferred Protocol:** Two players simultaneously select 1 of 27 states in $\mathbb{Z}_3^3$, resolved by a Q-rank-26 Haar coset matrix (damage `2..25`).
 - **Mnemonic & Medium:** **Low** / **Calculator / Code**.
 - **Pros / Cons:** Highest verified structural depth in the suite (`L4-Boss(10)`) with `Pack=0` and hidden 3-way cosets; requires software lookup (`1,458` rows, `H=25`).
+
+---
+
+## Philosophical & Epistemic Reframings (Why `HALT` Is Celebrated)
+
+> **Design Principle:** Low retention on a `VoC = 0` mechanism is not a failure of engagement—it is the target graduation signal. Compulsive non-halting (gambling addiction / Skinner-box loops) is the failure mode.
+
+### 1. Two Celebrated Halts
+- **Vital Halt (Anti-Compulsion / Functional Boredom):** Refusing to spend metabolic or computational budget (`c > 0`) on a symmetric zero-leverage randomizer once compression progress drops to zero (Schmidhuber 2010; Kurzban et al. 2013).
+- **Epistemic Halt (Second-Order Observation — von Foerster):** Extracting an exact `VoC = 0` invariance permanently transforms the observer and yields a **reusable duality / engineering heuristic**.
+  - *Canonical Paradigm (Einstein’s Equivalence Principle):* Inside a sealed elevator, uniform acceleration and uniform gravity are locally indistinguishable (`VoC = 0`). Halting local discrimination extracts the invariance—and **inverting the reframe** immediately synthesizes artificial gravity via centripetal acceleration in a rotating space station.
+
+### 2. Iterative Improvisation vs. Survivorship-Biased "Instinct"
+- Crediting static hard-coded heuristics ("survival instinct") with infallibility confuses **survivorship bias** for optimality. Online iterative improvisation—hypothesize, fail, reframe, recycle—treats every local certificate as **open-world defeasible** (`provisional = True`).
+
+### 3. Developmental Graduation & Structural Analogies
+- **Group `A` (`A_HardCandy.tsv`) — Frame-Problem Compression & Object Permanence:** The open world is never truly `|A| = 1` (someone could pull the chair away; lightning could strike). Sitting down without endlessly re-checking the chair—graduating past *peekaboo*—is the foundational rational `VoC = 0` caching shortcut (McCarthy & Hayes 1969).
+- **Group `B` (`B_CoinFlip.tsv`) — De-Adversarializing Stationary Stochasticity:** Expanding to `|A| = 2` against passive `Nature / RNG` introduces uncertainty without an adversary. Graduating from Group `B` means dropping Hyperactive Agency Detection (no throwing the gamepad at the TV) and recognizing functional boredom on a fair coin as a valid stopping certificate. *(Boundary note: absence of an opponent yields `VoC = 0` only jointly with outcome-law symmetry across actions.)*
+- **Group `C` (`C_Oneself.tsv`) — The Phantom-Opponent Fallacy & Superstition Bias:** Rhetorically framing a 1-seat problem as a contest against `past-self` (`|A_opp| = 0`, zero ledger, zero strategic response) installs a phantom scoreboard that triggers superstitious score-keeping (Skinner 1948). Under time-translation, every `present-self` becomes tomorrow's `past-self`, making adversarial victory over oneself logically self-contradictory. *(Boundary note: comparing `metric(t)` vs. `metric(t-1)` in a `VoC > 0` skill task is a non-adversarial 1-player progress sensor, never a phantom opponent.)*
+- **Group `D` (`D_CoinOpponent.tsv`) — Soccer-Toss Fairness, Cosmetic Isomorphism & Vital-to-Epistemic Bridge:** Even an asymmetric pre-match soccer coin toss (`|A_1| = 2` calls vs. `|A_2| = 0` complement) converges to `VoC = 0`; players arrive intuitively (playing by ear / boredom) while analysts prove the 4-node cycle formally. Recognizing label-preserving cosmetic reskins (e.g., `D_CoinOpponent` $\cong$ `M_SithVsJedi`’s saber core) bridges both paths into an explicit **Epistemic Halt**.
+- **Group `N` (`N_ThreeParties.tsv`) — Trophic Decomposer Cycles:** Just as carnivores cannot directly metabolize primary producers until decomposers and scavengers close the ecological nutrient loop, `N_ThreeParties` enforces unit-safe conservation across incompatible resource pools (`reload -> faith -> stamina -> reload`, exact flux `4, 4, 4`).
+
+### 4. The Refusal Corollary (Bounded Inquiry Precedes Epistemic Halt)
+- Blind refusal to inspect a system forfeits the transferable heuristic: anyone who refused to enter Einstein’s Elevator thought experiment never harvested the Equivalence Principle. `VoC = 0` governs action *after* symmetry enters Common Knowledge (Aumann 1976); bounded inquiry to prove the invariance—followed by an **Epistemic Halt** and recycling the symmetry tool—carries real epistemic value.
+
+### 5. Operational Null Hypothesis ($H_0$) & Diagnosing Intrinsic Fun vs. Compulsion
+- **Operational $H_0$ (Falsifiability in Practice):** Every `zero_voc` table is a controlled test of $H_1$ (*"an exploitable META exists"*). Rigorously failing to find a META and certifying **$H_0$ (`VoC = 0`)** is celebrated as a documented **Epistemic Halt**—countering publication bias against null results and protecting real metabolic/compute budgets (`c > 0`) beyond games.
+- **Residual-Fun Diagnostic (`[BOLD CONJECTURE]`):** Surfacing `VoC = 0` into Common Knowledge separates **early behavioral pathology** (superstition bias, selective memory, illusion of control, or early gambling compulsion disguised as play) from **healthy intrinsic hobby value**—creating a clean control for measuring genuine fun once edge-illusion is removed.
