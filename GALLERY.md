@@ -14,10 +14,10 @@
 | Group | Files | Best Verified Invariant | Medium | Mnemonic Cohesion | AI Score | Core Role |
 | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **`I`** | `I_CrownHierarchy`, `I_Attrition*`, `I_MageKnight`, `I_KungfuI`, `I_DemonCrusade`, `I_RPSPosDiag` | `L4(9) S-Gem(9)` / `S-Gem(3)` (`P=0`) | Card + Tokens | **Very High** (`Attrition`, `MageKnight`) / **Med** (`Crown`) | **9.4 / 10** | Peak single-table traps (`NON-UNIFORM-MARGINALS` & `NON-VERTEX-TRANSITIVE`) |
-| **`J`** | `J_3S_CommonsTrap`, `J_3S_LoneHero`, `J_BeastSwarmA/B`, `J_3S_Discrete2A`, `J_3S_Cycle2B`, `J_3S_Continuous3A/3B` | `L4(9) S-Gem(3)` / `S-Gem(4)` (`P=0`) | Beans $\to$ Code | **Very High** (`LoneHero`, `CommonsTrap`) / **Low** (`Poly`) | **9.1 / 10** | Most versatile group: 3-seat tensors, asymmetric 2×3, continuous `[0,1]^3` |
+| **`J`** | `J_3S_CommonsTrap`, `J_3S_LoneHero`, `J_BeastSwarmA/B`, `J_3S_Discrete2A`, `J_3S_Cycle2B`, `J_3S_Continuous3A/3B` | `L4(9) S-Gem(3)` / `S-Gem(4)` (`P=0`) | Beans $\to$ Code | **Very High** (`LoneHero`, `CommonsTrap`, Space-Frontier `Poly`) | **9.3 / 10** | Most versatile group: 3-seat tensors, 2×3, continuous `[0,1]^3` + polytope semantics |
 | **`N`** | `N_ThreeParties` | `L3(7) A-Elegant(7/3)` (`H=4, P=0`) | Card + Tokens | **Very High** | **9.0 / 10** | Unique perpendicular 3-pool Petri-net flux conservation (`4,4,4`) |
 | **`H`** | `H_ParallelCoupled`, `H_RPS_Decoupled`, `H_ParallelIndep`, `H_KungfuH` | `L3(6) S-Gem(3)` (`H=1..3, P=0`) | **Beans & Bottlecaps** | **High** | **8.8 / 10** | Architectural inflection point (`Pack=0`, factored `d6 = d2 × d3`) |
-| **`Z3`** | `Z3_Haar27` | `L4(10) A-Elegant(2)` (`H=25, P=0`) | Calculator / Code | **Low** | **8.7 / 10** | Theoretical depth ceiling (27×27 Q-rank 26, hidden 3-way cosets) |
+| **`Z3`** | `Z3_Haar27` | `L4(10) A-Elegant(2)` (`H=25, P=0`) | Digital UI / Card | **Medium-High** (3-coset faction doctrines) | **9.2 / 10** | Theoretical ceiling + Partitioned Haar (macro `VoC=0`, micro `+2/3` coset cycle) |
 | **`L`** | `L_CoupledArenas`, `L_HubBulletproof`, `L_Hub` | `L3(7) S-Gem(7/2)` (`H=2..3, P=0`) | Beans / Card | **Medium-High** | **8.6 / 10** | Heterogeneous subgame branching (`3/4/6` coupled, `3/6/9` hub) |
 | **`K`** | `K_AlchemyChain`, `K_ChainAmbush`, `K_Chain` | `L3(8) S-Gem(8)` (`H=1, P=0`) | Beans / Card | **Medium-High** | **8.3 / 10** | 2-stage sequential/factored chains (`BULLETPROOF-ORBIT`) |
 | **`O`** | `O_Fusion` | `L3(6) B-Clean(3/2)` (`H=5, P=1`) | Card + Tokens | **High** | **7.4 / 10** | Asymmetric 6×5 `d6` subset-fusion betting (`5:1`, `2:1`, `1:5`) |
@@ -91,7 +91,7 @@
 - **Mnemonic & Medium:** **Very High** on `I_Attrition` (Healer/Shield/DPS roles encode tempo & counters) and `I_MageKnight` (`Mheal/Mreflec/Mpyro`); **Medium** on `I_CrownHierarchy` (7-card wheel needs a diagram) / **Card + Tokens**.
 - **Pros / Cons:** Strongest psychological and graph-theoretic group in the suite. `I_Attrition*` traps zero-sum thinkers with `[NON-UNIFORM-MARGINALS]` ($A\mathbf{1} = A^T\mathbf{1} \neq c\mathbf{1}$, `Healer +6` vs `DPS -5`), while `I_CrownHierarchy` proves a non-vertex-transitive `1+3+3` hierarchy ($R_7^{\text{asym}}$) can still be 1-bit `BULLETPROOF-ORBIT`.
 
-### Group `J` — `J_3S_LoneHero.tsv`, `J_3S_CommonsTrap.tsv`, `J_BeastSwarmA/B.tsv`, `J_3S_Discrete2A.tsv`, `J_3S_Cycle2B.tsv`, `J_3S_Continuous3A/3B_Poly.tsv` (**AI Score: `9.1 / 10`**)
+### Group `J` — `J_3S_LoneHero.tsv`, `J_3S_CommonsTrap.tsv`, `J_BeastSwarmA/B.tsv`, `J_3S_Discrete2A.tsv`, `J_3S_Cycle2B.tsv`, `J_3S_Continuous3A/3B_Poly.tsv` (**AI Score: `9.3 / 10`** — *Reframed*)
 - **Verified:** `J_BeastSwarmA/B`: `L3(8) S-Gem(4)` (`H=2, P=0`); `J_3S_Continuous3B_Poly`: `L4(9) S-Gem(3)` (`H=4, P=0`); `J_3S_CommonsTrap`: `L3(6) S-Gem(3)` (`H=3, P=0`); `J_3S_LoneHero`: `L2(5) A-Elegant(5/2)` (`H=2, P=0`, 3-seat `BULLETPROOF-ORBIT`).
 - **Inferred Protocol:**
   - `J_3S_LoneHero`: 3 players reveal `Cavalry / Archers / Pikemen`; all-same or all-distinct = `0`; 2-vs-1 majority counter takes `1` each, lone counter sweeps `2`.
@@ -148,7 +148,7 @@
 - **Mnemonic & Medium:** **Low** / **Calculator / Code**.
 - **Pros / Cons:** Essential adversarial guardrails verifying exploit detection, sum-lens fraud catching, and decimal-truncation rejection; not meant as playable tabletop games.
 
-### Group `Z3` — `Z3_Haar27.tsv` (**AI Score: `8.7 / 10`**)
+### Group `Z3` — `Z3_Haar27.tsv` (**AI Score: `9.2 / 10`** — *Reframed via 3-Coset Partition*)
 - **Verified:** `L4-Boss(10) A-Elegant(2) | H=25 (5b), P=0 | BULLETPROOF-ORBIT [HIDDEN-3WAY-COSETS]`.
 - **Inferred Protocol:** Two players simultaneously select 1 of 27 states in $\mathbb{Z}_3^3$, resolved by a Q-rank-26 Haar coset matrix (damage `2..25`).
 - **Mnemonic & Medium:** **Low** / **Calculator / Code**.
@@ -184,3 +184,8 @@
 ### 5. Operational Null Hypothesis ($H_0$) & Diagnosing Intrinsic Fun vs. Compulsion
 - **Operational $H_0$ (Falsifiability in Practice):** Every `zero_voc` table is a controlled test of $H_1$ (*"an exploitable META exists"*). Rigorously failing to find a META and certifying **$H_0$ (`VoC = 0`)** is celebrated as a documented **Epistemic Halt**—countering publication bias against null results and protecting real metabolic/compute budgets (`c > 0`) beyond games.
 - **Residual-Fun Diagnostic (`[BOLD CONJECTURE]`):** Surfacing `VoC = 0` into Common Knowledge separates **early behavioral pathology** (superstition bias, selective memory, illusion of control, or early gambling compulsion disguised as play) from **healthy intrinsic hobby value**—creating a clean control for measuring genuine fun once edge-illusion is removed.
+
+### 6. Bidirectional Math–Theme Feedback Loops & Partitioned Haar (Macro `VoC = 0` / Micro `VoC > 0`)
+- **Constraint-Driven Polytope Labeling (`J_3S_Continuous3B_Poly`):** Unlike 1-way cosmetic reskins, mapping a Space Frontier ecology (`A = Law/Force`, `B = Illicit/Stealth`, `C = Trade/Cargo`) onto `[0,1]^3` enforces two formal semantic laws—**Same-Domain $C_3$-Equivariance** and **Monotonic Load ($z = a + b + c$)**—so all `±1`, `±1/3`, and `0` complement matchups read directly from the axes without arbitrary crutches. *(Boundary note: exact `ORBIT_INVARIANT` holds on each constant-$\rho$ ring; the neutral diagonal $(c,c,c)$ has variance $0$ vs. positive variance on saturated vertices.)*
+- **Structural Feedback to Group `N` (Petri-Net Liveness via `(0,0,0)`):** Reversing resource production (`C -> B -> A -> C`) against combat dominance (`A > B > C > A`) unifies Group `J` with Group `N`’s perpendicular pool cycle; assigning the ecological **decomposer** role (`Scavenger / Drifter`) to `(0,0,0)` supplies a zero-precondition transition (`pre = 0`, `post = +starter Cargo`) guaranteeing global Petri-net liveness while preserving local scarcity deadlocks for specialized units (`z >= 1`).
+- **Partitioned Haar (`Z3_Haar27`, $\frac{1}{3}\nu_0 + \frac{1}{3}\nu_1 + \frac{1}{3}\nu_2 = \mu$):** Separates two explicit scoped certificates (Rule 7/8): (1) **Macro / Global Haar Mix** (`VoC = 0`, exact `DP = 1/2`, honest **Epistemic Halt** against static META chasing), and (2) **Micro / Per-Faction Coset** (`VoC > 0`, exact EV $+2/3$ via $0 \succ 1 \succ 2 \succ 0$, with uniform 1D/2D marginals defeating shallow apophenia). Retention derives from genuine learnable structure against stateless CPUs rather than Skinner-box edge illusions.
