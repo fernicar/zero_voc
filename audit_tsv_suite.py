@@ -104,7 +104,7 @@ def audit_file(path: Path) -> Tuple[int, str]:
     cyc_lbl = f"{n_cyc}+" if dom["cycles_truncated"] else str(n_cyc)
     scc = dom["max_scc_size"]
     n_opts = [seat_reports[s]["n_choices"] for s in thinkers if s in seat_reports]
-    max_opt = max(n_opts, default=0)
+    max_opt = max((seat_reports[s]["n_choices"] for s in zv_seats), default=max(n_opts, default=0))
 
     is_const_law_product = False
     is_mechanic_hub = False
@@ -120,7 +120,7 @@ def audit_file(path: Path) -> Tuple[int, str]:
     elif n_cyc == 0:
         if sub_mechanics:
             is_mechanic_hub = True
-            shape = f"Multi-Mechanic Hub ({len(sub_mechanics)} spokes, {max_opt} leaves)"
+            shape = f"Multi-Mechanic Hub ({len(sub_mechanics)} spokes, {max(n_opts, default=0)} leaves)"
         elif len(zv_seats) == len(seat_reports) and all_zv_orbit:
             is_const_law_product = True
             shape = f"Constant-Law Product ({'x'.join(map(str, n_opts))})"
@@ -148,7 +148,7 @@ def audit_file(path: Path) -> Tuple[int, str]:
             score += 2
         elif max_opt >= 3:
             score += 1
-        if scc >= 5 or dom["max_out_degree"] >= 2:
+        if scc >= 5 or (n_cyc >= 1 and dom["max_out_degree"] >= 2):
             score += 2
         elif n_cyc >= 1:
             score += 1
