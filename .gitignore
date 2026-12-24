@@ -30,3 +30,4 @@ desktop.ini
 
 # Uncomment later if/when you add Lean 4 proofs:
 # .lake/
+tool/
