@@ -8,7 +8,7 @@
 ---
 
 ## 1. Dual-View Epistemic Contract (Do Not Merge in `v14.5`)
-* **Fog-of-War / Pre-Crossing View (`stream_v14.py` — `ConsequenceStream`):** Intentionally drops `interaction` IDs to run in $O(	ext{unique states})$ RAM, capturing single-screen marginal cues (`view="marginal_fog_of_war"`, `provisional=True`).
+* **Fog-of-War / Pre-Crossing View (`stream_v14.py` — `ConsequenceStream`):** Intentionally drops `interaction` IDs to run in $O(\text{unique states})$ RAM, capturing single-screen marginal cues (`view="marginal_fog_of_war"`, `provisional=True`).
 * **Retrospective / Post-Crossing View (`monoid_v14.py` + `audit_v14.py`):** Retains interaction alignment across screens to certify true joint `VoC_root`, dominance cycles, Petri-net flux, and supergame defeasibility (`view="joint_retrospective"`).
 * **Safe `v14.5` Deduplication Scope:** Consolidate only shared low-level primitives (one exact-rational TSV parser, one Tarjan/Johnson/Floyd cycle helper, one `audit_supergame`/Petri-net core, and optional frozen `StatCell` snapshots); never collapse `ConsequenceStream` into `MonoidEngine`.
 
